@@ -67,6 +67,18 @@ final class Dashboards {
 	}
 
 	/**
+	 * The address segment of a dashboard in the v2 dashboard: the licence number, a hyphen, the remembered slug (its number when it has none).
+	 *
+	 * @param int $license_id   License id.
+	 * @param int $dashboard_id Dashboard id.
+	 */
+	public static function store_key( int $license_id, int $dashboard_id ): string {
+		$slug = self::slug( $license_id, $dashboard_id );
+
+		return $license_id . '-' . ( '' !== $slug ? $slug : (string) $dashboard_id );
+	}
+
+	/**
 	 * The dashboard a slug stands for in a license's tenant, 0 when none.
 	 *
 	 * @param int    $license_id License id.

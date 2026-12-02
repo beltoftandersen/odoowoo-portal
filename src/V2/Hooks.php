@@ -1,0 +1,123 @@
+<?php
+/**
+ * Registers the OdooWoo area of the v2 dashboard of beltoft-services.
+ *
+ * @package OdooWooPortal
+ */
+
+namespace OdooWooPortal\V2;
+
+use BeltoftServices\Account\V2\View;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The v2 dashboard is a different My Account (one cached shell, data as JSON). It exists on the sites whose beltoft-services has it
+ * (the interface BeltoftServices\Account\V2\View): everywhere else nothing here is registered and the plugin boots as before.
+ */
+final class Hooks {
+
+	/**
+	 * Scripts of this area in load order, below the plugin folder: the classic scripts whose models the area reuses (they only attach
+	 * to window.odoowoo here, there is no card on the page for them to start on), then the area's own.
+	 */
+	public const SCRIPTS = array(
+		'assets/js/core.js',
+		'assets/js/tasks.js',
+		'assets/js/deps.js',
+		'assets/js/mapping-editor.js',
+		'assets/js/card-dashboard-list.js',
+		'assets/js/card-dashboard-header.js',
+		'assets/js/card-woo-connection.js',
+		'assets/js/card-woo-settings.js',
+		'assets/js/card-odoo-connection.js',
+		'assets/js/card-odoo-settings.js',
+		'assets/js/card-dashboard-settings.js',
+		'assets/js/card-gift-cards.js',
+		'assets/js/card-manual-sync.js',
+		'assets/js/card-sync-logs.js',
+		'assets/v2/odoowoo-logic.js',
+		'assets/v2/odoowoo.js',
+		'assets/v2/odoowoo-forms.js',
+		'assets/v2/odoowoo-gift.js',
+		'assets/v2/odoowoo-mappings.js',
+		'assets/v2/odoowoo-sync.js',
+	);
+
+	/**
+	 * Hooks. Called from Plugin::boot().
+	 */
+	public static function register(): void {
+		if ( ! interface_exists( View::class ) ) {
+			return;
+		}
+
+		add_filter( 'beltoft_services_v2_views', array( __CLASS__, 'views' ) );
+		add_filter( 'beltoft_services_v2_script_files', array( __CLASS__, 'scripts' ) );
+		add_filter( 'beltoft_services_v2_strings', array( __CLASS__, 'strings' ) );
+		add_filter( 'beltoft_services_v2_long_cached', array( __CLASS__, 'long_cached' ) );
+	}
+
+	/**
+	 * The area's view.
+	 *
+	 * @param mixed $views Views so far.
+	 * @return array<int, View>
+	 */
+	public static function views( $views ): array {
+		$views   = is_array( $views ) ? $views : array();
+		$views[] = new StoreView();
+
+		return $views;
+	}
+
+	/**
+	 * The area's script files: absolute path and address. Only files that exist are given.
+	 *
+	 * @param mixed $files Files so far.
+	 * @return array<int, array{file: string, url: string}>
+	 */
+	public static function scripts( $files ): array {
+		$files = is_array( $files ) ? $files : array();
+
+		foreach ( self::SCRIPTS as $relative ) {
+			$file = ODOOWOO_PORTAL_PATH . $relative;
+
+			if ( is_readable( $file ) ) {
+				$files[] = array(
+					'file' => $file,
+					'url'  => plugins_url( $relative, ODOOWOO_PORTAL_FILE ),
+				);
+			}
+		}
+
+		return $files;
+	}
+
+	/**
+	 * The words the page needs before any data has come (the shell is shared by every visitor).
+	 *
+	 * @param mixed $words Words so far.
+	 * @return array<string, string>
+	 */
+	public static function strings( $words ): array {
+		$words              = is_array( $words ) ? $words : array();
+		$words['ow_title']  = __( 'OdooWoo', 'odoowoo-portal' );
+		$words['ow_failed'] = \OdooWooPortal\Django\Messages::generic();
+
+		return $words;
+	}
+
+	/**
+	 * The list of stores is the same page for everybody (its data is read per customer).
+	 *
+	 * @param mixed $routes Routes so far.
+	 * @return array<int, string>
+	 */
+	public static function long_cached( $routes ): array {
+		$routes   = is_array( $routes ) ? $routes : array();
+		$routes[] = StoreView::SEGMENT;
+
+		return $routes;
+	}
+}

@@ -757,6 +757,8 @@ final class Routes {
 
 		foreach ( $rows as $i => $row ) {
 			$rows[ $i ]['url'] = Urls::dashboard( $license_id, (int) $row['id'], 'connections' );
+			// The v2 dashboard addresses a store by this: the licence number and the same slug.
+			$rows[ $i ]['store'] = Dashboards::store_key( $license_id, (int) $row['id'] );
 		}
 
 		return $rows;

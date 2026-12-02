@@ -53,6 +53,7 @@ final class Plugin {
 
 		Account\OpenLink::register();
 		Account\Area::register();
+		V2\Hooks::register();
 
 		Emails\ReadyDetails::register();
 

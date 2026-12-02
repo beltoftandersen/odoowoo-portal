@@ -1,0 +1,256 @@
+<?php
+/**
+ * The words of the OdooWoo area of the v2 dashboard: the classic ones.
+ *
+ * @package OdooWooPortal
+ */
+
+namespace OdooWooPortal\V2;
+
+use OdooWooPortal\Cards\Mappings;
+use OdooWooPortal\Cards\Registry;
+use OdooWooPortal\Cards\Renderer;
+use OdooWooPortal\Tabs;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Nothing here is new text. The strings the classic scripts read come from the same functions the classic cards use (Registry,
+ * Mappings, Renderer::core_strings()), merged in the order the classic page merges them (core, the dashboard header, the cards of
+ * the tab). The labels the classic templates print are the same literals, so a translation of the classic page is a translation of this one.
+ */
+final class Words {
+
+	/**
+	 * The cards of a tab in the order of the classic page.
+	 *
+	 * @param string $tab Tab slug.
+	 * @return array<int, string>
+	 */
+	public static function cards( string $tab ): array {
+		return Tabs::cards( $tab );
+	}
+
+	/**
+	 * What the classic scripts read through window.odoowooPortal.i18n on this tab: core, the header card, then each card's strings.
+	 *
+	 * @param string $tab Tab slug.
+	 * @return array<string, string>
+	 */
+	public static function i18n( string $tab ): array {
+		return self::merged( array_merge( array( 'dashboard-header' ), self::cards( $tab ) ) );
+	}
+
+	/**
+	 * The core strings, then the strings of the named cards, later ones over earlier (the classic merge).
+	 *
+	 * @param array<int, string> $names Card names.
+	 * @return array<string, string>
+	 */
+	public static function merged( array $names ): array {
+		$cards = Registry::cards();
+		$out   = Renderer::core_strings();
+
+		foreach ( $names as $name ) {
+			foreach ( (array) ( $cards[ $name ]['strings'] ?? array() ) as $key => $value ) {
+				if ( is_string( $key ) && is_string( $value ) ) {
+					$out[ $key ] = $value;
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * The title of a card (the classic card's heading).
+	 *
+	 * @param string $card Card name.
+	 */
+	public static function title( string $card ): string {
+		$cards = Registry::cards();
+
+		return (string) ( $cards[ $card ]['title'] ?? '' );
+	}
+
+	/**
+	 * The cards of a tab as the browser draws them: name, title and, for a mapping card, the same editor config the classic card prints.
+	 *
+	 * @param string $tab Tab slug.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function card_list( string $tab ): array {
+		$out = array();
+
+		foreach ( self::cards( $tab ) as $name ) {
+			$card = array(
+				'name'  => $name,
+				'title' => self::title( $name ),
+			);
+
+			if ( Mappings::is_card( $name ) ) {
+				$card['config'] = Mappings::config( $name );
+			}
+
+			$out[] = $card;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * The labels the classic manual sync template prints.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function sync(): array {
+		return array(
+			'secBrands'      => __( 'Brands', 'odoowoo-portal' ),
+			'btnBrands'      => __( 'Sync brands', 'odoowoo-portal' ),
+			'secCategories'  => __( 'Categories', 'odoowoo-portal' ),
+			'btnCategories'  => __( 'Sync categories', 'odoowoo-portal' ),
+			'secProducts'    => __( 'Products, stock, prices and barcodes', 'odoowoo-portal' ),
+			'lblProducts'    => __( 'Product ids, separated by commas', 'odoowoo-portal' ),
+			'phProducts'     => __( 'Example: 123, 456, 789', 'odoowoo-portal' ),
+			'helpProducts'   => __( 'Leave empty to sync all products.', 'odoowoo-portal' ),
+			'btnProducts'    => __( 'Sync products', 'odoowoo-portal' ),
+			'btnStock'       => __( 'Sync stock', 'odoowoo-portal' ),
+			'btnPrices'      => __( 'Sync prices', 'odoowoo-portal' ),
+			'btnBarcodes'    => __( 'Sync barcodes', 'odoowoo-portal' ),
+			'secOrders'      => __( 'Orders', 'odoowoo-portal' ),
+			'lblOrders'      => __( 'Order ids, separated by commas', 'odoowoo-portal' ),
+			'phOrders'       => __( 'Example: 1051, 1052', 'odoowoo-portal' ),
+			'helpOrders'     => __( 'Or choose a start and end date. Order ids win when both are given.', 'odoowoo-portal' ),
+			'lblFrom'        => __( 'From', 'odoowoo-portal' ),
+			'lblTo'          => __( 'To', 'odoowoo-portal' ),
+			'btnOrders'      => __( 'Sync orders', 'odoowoo-portal' ),
+		);
+	}
+
+	/**
+	 * The fields of the Odoo settings card in the order of the classic template: name and kind (check, select, pricelist, text). The
+	 * label and the help of each are the strings label_<name> and help_<name> of the card; a select's options are opt* strings.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function odoo_settings_fields(): array {
+		$fields = array();
+		$check  = static function ( string $name ) use ( &$fields ): void {
+			$fields[] = array( 'name' => $name, 'kind' => 'check' );
+		};
+
+		foreach ( array( 'enable_auto_payment', 'enable_auto_payment_cn', 'enable_set_invoice_status', 'enable_reset_all_deliveries', 'enable_set_deliveries_to_waiting', 'enable_auto_complete_deliveries', 'price_includes_tax', 'order_incl_tax' ) as $name ) {
+			$check( $name );
+		}
+
+		foreach ( array( 'enable_brand_sync', 'enable_category_sync', 'enable_product_name_sync', 'enable_tag_sync', 'enable_image_sync', 'enable_price_sync', 'enable_barcode_sync' ) as $name ) {
+			$check( $name );
+		}
+
+		$fields[] = array(
+			'name'    => 'capture_stage',
+			'kind'    => 'select',
+			'options' => array( array( 'pending', 'optPending' ), array( 'on_hold', 'optOnHold' ), array( 'processing', 'optProcessing' ), array( 'completed', 'optCompleted' ) ),
+		);
+		$check( 'confirm_pending_orders' );
+		$check( 'enable_invoice_push' );
+		$fields[] = array(
+			'name'    => 'quantity_settings',
+			'kind'    => 'select',
+			'options' => array( array( 'on_hand', 'optOnHand' ), array( 'forecast', 'optForecast' ), array( 'available', 'optAvailable' ) ),
+		);
+		$fields[] = array( 'name' => 'odoo_order_pricelist_id', 'kind' => 'pricelist' );
+
+		foreach ( array( 'stock_sku_meta_keys', 'stock_units_meta_keys', 'vat_meta_keys', 'line_text_meta_key', 'fee_quantity_meta_key', 'fee_price_meta_key', 'fee_uom_name', 'fee_rounding_name', 'credit_payment_ref', 'partner_lang_meta_key' ) as $name ) {
+			$fields[] = array( 'name' => $name, 'kind' => 'text' );
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * The fields of the gift cards form in the order of the classic template. kind: check, select, text, fixed (the disabled VAT choice).
+	 * label and help are keys of gift_words(); placeholder is the example the classic field shows (not a translated word).
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function gift_fields(): array {
+		return array(
+			array( 'name' => 'enabled', 'kind' => 'check', 'label' => 'lEnabled' ),
+			array( 'name' => 'sale_tax_id', 'kind' => 'select', 'label' => 'lSaleTax', 'help' => 'hSaleTax' ),
+			array( 'name' => 'redeem_journal_id', 'kind' => 'select', 'label' => 'lRedeemJournal', 'help' => 'hRedeemJournal' ),
+			array( 'name' => 'sale_line_meta_key', 'kind' => 'text', 'label' => 'lSaleLine', 'help' => 'hSaleLine', 'placeholder' => '_bgcw_amount' ),
+			array( 'name' => 'sale_product_codes', 'kind' => 'text', 'label' => 'lProductCodes', 'help' => 'hProductCodes', 'placeholder' => 'GC-100, GC-250' ),
+			array( 'name' => 'redeem_order_meta_key', 'kind' => 'text', 'label' => 'lRedeemMeta', 'help' => 'hRedeemMeta', 'placeholder' => '_bgcw_deducted_amounts' ),
+			array( 'name' => 'card_api_path', 'kind' => 'text', 'label' => 'lCardApi', 'help' => 'hCardApi', 'placeholder' => 'wc-bgcw/v1/gift-cards/code/' ),
+			array( 'name' => 'paid_flag_field', 'kind' => 'text', 'label' => 'lPaidFlag', 'help' => 'hPaidFlag', 'placeholder' => 'is_paid' ),
+			array( 'name' => 'enable_expiry_sweep', 'kind' => 'check', 'label' => 'lSweep', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_debit_account_id', 'kind' => 'select', 'label' => 'lDebit', 'help' => 'hDebit', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_credit_account_id', 'kind' => 'select', 'label' => 'lCredit', 'help' => 'hCredit', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_journal_id', 'kind' => 'select', 'label' => 'lExpiryJournal', 'help' => 'hExpiryJournal', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_vat', 'kind' => 'fixed', 'label' => 'lVat', 'help' => 'hVat', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_api_path', 'kind' => 'text', 'label' => 'lExpiryApi', 'help' => 'hExpiryApi', 'placeholder' => 'wc-bgcw/v1/gift-cards', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_status_values', 'kind' => 'text', 'label' => 'lStatuses', 'help' => 'hStatuses', 'placeholder' => 'expired', 'group' => 'expiry' ),
+			array( 'name' => 'expiry_min_balance', 'kind' => 'text', 'label' => 'lMinBalance', 'help' => 'hMinBalance', 'placeholder' => '0.00', 'group' => 'expiry' ),
+		);
+	}
+
+	/**
+	 * The words the classic gift cards template prints (the same literals).
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function gift_words(): array {
+		return array(
+			'intro'          => __( 'A gift card is a multi-purpose voucher: it is sold without VAT and taxed when it is spent. With this on, a card sold in WooCommerce is invoiced at the exempt tax below and booked against the gift card liability account, and the value spent from a paid card is settled from the gift card journal instead of the shopper\'s payment method, so the goods still carry their own VAT.', 'odoowoo-portal' ),
+			'loadLists'      => __( 'Load taxes, journals and accounts', 'odoowoo-portal' ),
+			'noteHead'       => __( 'Before turning this on, three things have to exist in Odoo.', 'odoowoo-portal' ),
+			'note'           => array(
+				__( 'A 0% sale tax with Moloni exemption reason M99, separate from the IVA0 used for intra-EU sales.', 'odoowoo-portal' ),
+				__( 'A liability account on the gift card product category, so selling a card is not booked as revenue twice.', 'odoowoo-portal' ),
+				__( 'A journal that settles against that same account, which is where redeemed card value is paid from.', 'odoowoo-portal' ),
+			),
+			'lEnabled'       => __( 'Book gift cards this way', 'odoowoo-portal' ),
+			'lSaleTax'       => __( 'Exempt tax for card sales', 'odoowoo-portal' ),
+			'hSaleTax'       => __( 'Every sale tax is listed, not only the 0% ones, so a wrong choice is visible rather than hidden. Pick the M99 one.', 'odoowoo-portal' ),
+			'lRedeemJournal' => __( 'Gift card journal', 'odoowoo-portal' ),
+			'hRedeemJournal' => __( 'Redeemed card value is paid from this journal, which must settle against the gift card liability account.', 'odoowoo-portal' ),
+			'lSaleLine'      => __( 'Card amount line meta key', 'odoowoo-portal' ),
+			'hSaleLine'      => __( 'The order line meta the gift card plugin writes the card value into. A line carrying it is a card sale.', 'odoowoo-portal' ),
+			'lProductCodes'  => __( 'Gift card product codes', 'odoowoo-portal' ),
+			'hProductCodes'  => __( 'Comma separated SKUs that are gift cards even when the line meta is missing. Leave empty to rely on the meta key alone.', 'odoowoo-portal' ),
+			'lRedeemMeta'    => __( 'Redemption order meta key', 'odoowoo-portal' ),
+			'hRedeemMeta'    => __( 'The order meta listing which card paid how much of this order.', 'odoowoo-portal' ),
+			'lCardApi'       => __( 'Card lookup API path', 'odoowoo-portal' ),
+			'hCardApi'       => __( 'The WordPress REST path the card code is appended to, used to ask whether the card was paid for.', 'odoowoo-portal' ),
+			'lPaidFlag'      => __( 'Paid flag field', 'odoowoo-portal' ),
+			'hPaidFlag'      => __( 'The field in that response saying the card was bought rather than given away. Only a paid card is settled from the journal.', 'odoowoo-portal' ),
+			'expiryLegend'   => __( 'Expired cards', 'odoowoo-portal' ),
+			'expiryIntro'    => __( 'A card that expires without being spent leaves its value in the gift card liability account for good: money the shop has, booked as money it owes. With this on, a nightly sweep releases each expired card with one journal entry and records that it did, so no card is released twice.', 'odoowoo-portal' ),
+			'expiryNoteHead' => __( 'What each release posts.', 'odoowoo-portal' ),
+			'expiryNote'     => array(
+				__( 'Debit: the gift card liability account, by the balance left on the card. This is the account the sale credited, coming back down.', 'odoowoo-portal' ),
+				__( 'Credit: the breakage income account, by the same amount. This is where money the shop was paid for goods nobody collected turns into income.', 'odoowoo-portal' ),
+				__( 'The two lines are equal, so the entry carries no VAT and shows on no tax report.', 'odoowoo-portal' ),
+				__( 'This cannot be turned on until Book gift cards this way is on, because the liability account it releases from holds nothing otherwise. Nothing is released until a daily task is also installed on the server.', 'odoowoo-portal' ),
+			),
+			'lSweep'         => __( 'Release the value of expired cards', 'odoowoo-portal' ),
+			'lDebit'         => __( 'Account to debit, the gift card liability', 'odoowoo-portal' ),
+			'hDebit'         => __( 'The same account the gift card product category is booked to, so a release takes back exactly what the sale put there. This has to be the account the gift card journal above settles to, which is where a redemption already posts. Saving checks the journal in Odoo and refuses if the two disagree, because every other check here would pass while the money came out of the wrong account.', 'odoowoo-portal' ),
+			'lCredit'        => __( 'Account to credit, breakage income', 'odoowoo-portal' ),
+			'hCredit'        => __( 'An income account of its own, so released card value can be told apart from sales at a glance.', 'odoowoo-portal' ),
+			'lExpiryJournal' => __( 'Journal for releases', 'odoowoo-portal' ),
+			'hExpiryJournal' => __( 'Where the entry lands. Usually the miscellaneous operations journal, not the gift card journal above.', 'odoowoo-portal' ),
+			'lVat'           => __( 'VAT on a release', 'odoowoo-portal' ),
+			'vatNone'        => __( 'No VAT', 'odoowoo-portal' ),
+			'hVat'           => __( 'Fixed for now. Splitting a release into net and VAT is not implemented, because the VAT would be posted without the tags Odoo tax reports and SAF-T are read from, and so would appear on neither.', 'odoowoo-portal' ),
+			'lExpiryApi'     => __( 'Card listing API path', 'odoowoo-portal' ),
+			'hExpiryApi'     => __( 'The WordPress REST path the sweep pages through to find expired cards.', 'odoowoo-portal' ),
+			'lStatuses'      => __( 'Statuses that mean expired', 'odoowoo-portal' ),
+			'hStatuses'      => __( 'Comma separated, matched without regard to capitals. Which word a dead card carries is the plugin\'s business and can be more than one.', 'odoowoo-portal' ),
+			'lMinBalance'    => __( 'Smallest balance to release', 'odoowoo-portal' ),
+			'hMinBalance'    => __( 'Balances at or below this are left alone. A cent of dust on a dead card is not worth an entry with a name on it. Zero releases everything.', 'odoowoo-portal' ),
+			'save'           => __( 'Save', 'odoowoo-portal' ),
+		);
+	}
+}

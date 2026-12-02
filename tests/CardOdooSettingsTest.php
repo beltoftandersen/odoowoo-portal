@@ -193,7 +193,7 @@ final class CardOdooSettingsTest extends RestTestCase {
 		}
 
 		$js = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/core.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		preg_match( "#odooSettingsStore = createStore\( \{\s*fields: \[([^\]]+)\]#", $js, $m );
+		preg_match( "#function makeOdooSettingsStore\(\) \{\s*return createStore\( \{\s*fields: \[([^\]]+)\]#", $js, $m );
 		preg_match_all( "#'([a-z_]+)'#", $m[1], $store );
 		$this->assertSame( $names, $store[1], 'core.js store field list equals the snapshot.' );
 	}
