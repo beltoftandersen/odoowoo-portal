@@ -525,6 +525,21 @@ final class V2StoreViewTest extends RestTestCase {
 		$this->assertSame( array_values( array_diff( array_keys( $found ), array() ) ), array_values( array_diff( $names, array( 'expiry_vat' ) ) ), 'The same fields in the same order.' );
 	}
 
+	public function test_no_two_cards_of_a_tab_use_one_word_key_for_different_texts(): void {
+		$cards = \OdooWooPortal\Cards\Registry::cards();
+
+		foreach ( array_keys( \OdooWooPortal\Tabs::titles() ) as $tab ) {
+			$seen = array();
+
+			foreach ( \OdooWooPortal\Tabs::cards( $tab ) as $name ) {
+				foreach ( (array) ( $cards[ $name ]['strings'] ?? array() ) as $key => $value ) {
+					$this->assertSame( $seen[ $key ] ?? $value, $value, $key . ' of ' . $name . ' would replace another card\'s text: the words of a tab are merged.' );
+					$seen[ $key ] = $value;
+				}
+			}
+		}
+	}
+
 	public function test_the_settings_cards_are_a_tab_of_their_own_and_no_card_is_lost(): void {
 		$this->assertSame( array( 'connections', 'settings', 'mappings', 'gift-cards', 'sync', 'logs' ), array_keys( Words::tab_titles() ) );
 		$this->assertSame( array( 'woo-connection', 'odoo-connection' ), Words::cards( 'connections' ) );

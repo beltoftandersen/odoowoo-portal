@@ -176,7 +176,7 @@
 				url.node,
 				key.node,
 				secret.node,
-				h( 'p', { class: 'v2-muted' }, [ t.verifyHelp ] ),
+				h( 'p', { class: 'v2-muted' }, [ t.wooVerifyHelp ] ),
 				h( 'p', { class: 'v2-actions' }, [ saved, hooks ] ),
 				OW.actions( [ verify, save, transfer ] ),
 				note,

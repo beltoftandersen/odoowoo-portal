@@ -32,7 +32,7 @@ $odoowoo_uid = wp_unique_id( 'odoowoo-woo-' );
 			<button type="button" class="odoowoo-button odoowoo-button--secondary odoowoo-reveal" aria-controls="<?php echo esc_attr( $odoowoo_uid ); ?>-secret" aria-pressed="false"><?php echo $odoowoo_s( 'show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</span>
 	</div>
-	<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-help"><?php echo $odoowoo_s( 'verifyHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+	<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-help"><?php echo $odoowoo_s( 'wooVerifyHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	<p class="odoowoo-badges">
 		<span class="odoowoo-badge" data-badge="saved" hidden></span>
 		<span class="odoowoo-badge" data-badge="verified" hidden></span>

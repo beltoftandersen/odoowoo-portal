@@ -13,7 +13,7 @@
 
 	var t = core.translator( {
 		keyRequired: 'Enter the consumer key.',
-		urlRequired: 'Enter the store URL.',
+		storeUrlRequired: 'Enter the store URL.',
 		secretRequired: 'Enter the consumer secret.',
 		verifying: 'Verifying…',
 		transferring: 'Transferring…',
@@ -47,7 +47,7 @@
 		}
 
 		if ( ! filled( state.woocommerce_url ) ) {
-			return refusal( 'woocommerce_url', t( 'urlRequired' ) );
+			return refusal( 'woocommerce_url', t( 'storeUrlRequired' ) );
 		}
 
 		if ( ! filled( state.consumer_secret ) && state.has_consumer_secret !== true ) {

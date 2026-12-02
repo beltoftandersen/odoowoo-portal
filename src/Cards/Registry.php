@@ -187,7 +187,7 @@ final class Registry {
 			'hide'           => __( 'Hide', 'odoowoo-portal' ),
 			'verify'         => __( 'Verify connection', 'odoowoo-portal' ),
 			'verifying'      => __( 'Verifying…', 'odoowoo-portal' ),
-			'verifyHelp'     => __( 'Verify also saves the URL and keys.', 'odoowoo-portal' ),
+			'wooVerifyHelp'  => __( 'Verify also saves the URL and keys.', 'odoowoo-portal' ),
 			'save'           => __( 'Save', 'odoowoo-portal' ),
 			'transfer'       => __( 'Transfer webhooks', 'odoowoo-portal' ),
 			'transferring'   => __( 'Transferring…', 'odoowoo-portal' ),
@@ -198,7 +198,7 @@ final class Registry {
 			'wooVerified'    => __( 'WooCommerce connection verified.', 'odoowoo-portal' ),
 			'badgeWebhooks'  => __( 'Webhooks transferred', 'odoowoo-portal' ),
 			'keyRequired'    => __( 'Enter the consumer key.', 'odoowoo-portal' ),
-			'urlRequired'    => __( 'Enter the store URL.', 'odoowoo-portal' ),
+			'storeUrlRequired' => __( 'Enter the store URL.', 'odoowoo-portal' ),
 			'secretRequired' => __( 'Enter the consumer secret.', 'odoowoo-portal' ),
 			'verifiedOk'     => __( 'Connection verified.', 'odoowoo-portal' ),
 		);

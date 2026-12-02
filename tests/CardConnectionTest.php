@@ -148,7 +148,7 @@ final class CardConnectionTest extends RestTestCase {
 
 		Renderer::reset();
 		$this->assertMatchesRegularExpression( '#<button[^>]*data-action="transfer"[^>]*disabled[^>]*>\s*Transfer webhooks#', $this->render_as_owner( 'woo-connection' ) );
-		$this->assertStringContainsString( 'Verify also saves the URL and keys.', $woo['verifyHelp'] );
+		$this->assertStringContainsString( 'Verify also saves the URL and keys.', $woo['wooVerifyHelp'] );
 		$this->assertSame( 'Saved', $woo['badgeSaved'] );
 		$this->assertSame( 'Verified', $woo['badgeVerified'] );
 		$this->assertSame( 'Webhooks transferred', $woo['badgeWebhooks'] );
