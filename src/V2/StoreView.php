@@ -12,7 +12,6 @@ use OdooWooPortal\Account\Dashboards;
 use OdooWooPortal\Api\Routes;
 use OdooWooPortal\Context;
 use OdooWooPortal\Django\Client;
-use OdooWooPortal\Tabs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -83,7 +82,7 @@ final class StoreView implements View {
 			return null;
 		}
 
-		return array( 'name' => self::STORE, 'arg' => $store[0] . ':' . $store[1] . ':' . Tabs::valid( $segments[2] ?? '' ) );
+		return array( 'name' => self::STORE, 'arg' => $store[0] . ':' . $store[1] . ':' . Words::valid_tab( $segments[2] ?? '' ) );
 	}
 
 	/**
@@ -145,14 +144,14 @@ final class StoreView implements View {
 		$tab  = $parts[2];
 		$tabs = array();
 
-		foreach ( Tabs::titles() as $slug => $title ) {
+		foreach ( Words::tab_titles() as $slug => $title ) {
 			$tabs[] = array( 'slug' => $slug, 'title' => $title );
 		}
 
 		$outline = array();
 
 		// The titles of every tab's cards: the page draws them at once when a tab is opened, before its data has come.
-		foreach ( Tabs::SLUGS as $slug ) {
+		foreach ( array_keys( Words::tab_titles() ) as $slug ) {
 			$outline[ $slug ] = array_column( Words::card_list( $slug ), 'title' );
 		}
 
@@ -168,7 +167,7 @@ final class StoreView implements View {
 			'cards' => Words::card_list( $tab ),
 		);
 
-		if ( 'connections' === $tab ) {
+		if ( 'settings' === $tab ) {
 			$out['fields'] = Words::odoo_settings_fields();
 			$out['groups'] = Words::odoo_settings_groups();
 		}
@@ -233,7 +232,7 @@ final class StoreView implements View {
 			$reply         = Client::request( $ctx, 'GET', 'dashboards/' . $dashboard . '/' );
 			$out['detail'] = Routes::respond( $reply, 'dashboard-detail', 'GET' )->get_data();
 			$out['store']  = Dashboards::store_key( $license, $dashboard );
-			$out['classic'] = esc_url_raw( \OdooWooPortal\Urls::dashboard( $license, $dashboard, $parts[2] ) );
+			$out['classic'] = esc_url_raw( \OdooWooPortal\Urls::dashboard( $license, $dashboard, 'settings' === $parts[2] ? 'connections' : $parts[2] ) );
 		}
 
 		return $out;
@@ -279,7 +278,7 @@ final class StoreView implements View {
 	private function parts( string $arg ): ?array {
 		$bits = explode( ':', $arg );
 
-		if ( 3 !== count( $bits ) || ! ctype_digit( $bits[0] ) || null === self::parse_store( $bits[0] . '-' . $bits[1] ) || ! in_array( $bits[2], Tabs::SLUGS, true ) ) {
+		if ( 3 !== count( $bits ) || ! ctype_digit( $bits[0] ) || null === self::parse_store( $bits[0] . '-' . $bits[1] ) || ! array_key_exists( $bits[2], Words::tab_titles() ) ) {
 			return null;
 		}
 

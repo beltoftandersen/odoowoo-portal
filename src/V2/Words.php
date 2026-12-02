@@ -28,7 +28,45 @@ final class Words {
 	 * @return array<int, string>
 	 */
 	public static function cards( string $tab ): array {
+		$tab = self::valid_tab( $tab );
+
+		// The classic first tab holds the two connections and the three settings cards: here they are two tabs.
+		if ( 'connections' === $tab || 'settings' === $tab ) {
+			$want = 'connections' === $tab;
+
+			return array_values( array_filter( Tabs::cards( 'connections' ), static fn( string $card ): bool => $want === str_ends_with( $card, '-connection' ) ) );
+		}
+
 		return Tabs::cards( $tab );
+	}
+
+	/**
+	 * The tabs of a store in the v2 dashboard: the classic ones, with the settings cards of the classic first tab as a tab of their own
+	 * (a long page of thirty settings below the two connections is hard to read). slug => title, in order.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function tab_titles(): array {
+		$out = array();
+
+		foreach ( Tabs::titles() as $slug => $title ) {
+			$out[ $slug ] = $title;
+
+			if ( 'connections' === $slug ) {
+				$out['settings'] = __( 'Settings', 'odoowoo-portal' );
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * The tab when it is one of the store's, otherwise the first.
+	 *
+	 * @param string $tab Requested tab.
+	 */
+	public static function valid_tab( string $tab ): string {
+		return array_key_exists( $tab, self::tab_titles() ) ? $tab : 'connections';
 	}
 
 	/**
@@ -38,7 +76,10 @@ final class Words {
 	 * @return array<string, string>
 	 */
 	public static function i18n( string $tab ): array {
-		return self::merged( array_merge( array( 'dashboard-header' ), self::cards( $tab ) ) );
+		// The two tabs made of the classic first tab keep all of its words: its cards share some (the connection a setting needs).
+		$cards = in_array( self::valid_tab( $tab ), array( 'connections', 'settings' ), true ) ? Tabs::cards( 'connections' ) : self::cards( $tab );
+
+		return self::merged( array_merge( array( 'dashboard-header' ), $cards ) );
 	}
 
 	/**

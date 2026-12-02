@@ -266,7 +266,9 @@ final class V2StoreViewTest extends RestTestCase {
 			$titles[ $tab['slug'] ] = $tab['title'];
 		}
 
-		$this->assertSame( Tabs::titles(), $titles, 'The same tabs in the same order.' );
+		$this->assertSame( Words::tab_titles(), $titles );
+		unset( $titles['settings'] );
+		$this->assertSame( Tabs::titles(), $titles, 'The classic tabs in the same order, with Settings added after the first.' );
 	}
 
 	public function test_the_list_is_the_classic_licence_summary_with_each_stores_address(): void {
@@ -521,6 +523,15 @@ final class V2StoreViewTest extends RestTestCase {
 		}
 
 		$this->assertSame( array_values( array_diff( array_keys( $found ), array() ) ), array_values( array_diff( $names, array( 'expiry_vat' ) ) ), 'The same fields in the same order.' );
+	}
+
+	public function test_the_settings_cards_are_a_tab_of_their_own_and_no_card_is_lost(): void {
+		$this->assertSame( array( 'connections', 'settings', 'mappings', 'gift-cards', 'sync', 'logs' ), array_keys( Words::tab_titles() ) );
+		$this->assertSame( array( 'woo-connection', 'odoo-connection' ), Words::cards( 'connections' ) );
+		$this->assertSame( array( 'woo-settings', 'odoo-settings', 'dashboard-settings' ), Words::cards( 'settings' ) );
+		$this->assertSame( \OdooWooPortal\Tabs::cards( 'connections' ), array_merge( Words::cards( 'connections' ), Words::cards( 'settings' ) ), 'Together they are the classic first tab.' );
+		$this->assertSame( 'connections', Words::valid_tab( 'nonsense' ) );
+		$this->assertSame( '7:shop:settings', ( new StoreView() )->route( array( 'odoowoo', '7-shop', 'settings' ) )['arg'] );
 	}
 
 	public function test_every_odoo_setting_stands_in_one_group_that_has_a_heading(): void {

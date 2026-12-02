@@ -8,7 +8,7 @@
 
 	var G = typeof window !== 'undefined' ? window : globalThis;
 
-	var TABS = [ 'connections', 'mappings', 'gift-cards', 'sync', 'logs' ];
+	var TABS = [ 'connections', 'settings', 'mappings', 'gift-cards', 'sync', 'logs' ];
 	var NOT_CONFIGURED = [ 'odoo_not_configured', 'woocommerce_not_configured' ];
 	var SESSION = 'session';
 

@@ -222,3 +222,8 @@ test( 'a store opened from the list is named by its row', () => {
 	assert.equal( logic.storeName( licenses, '13-other' ), '' );
 	assert.equal( logic.storeName( null, '12-other' ), '' );
 } );
+
+test( 'the settings are a tab of their own', () => {
+	assert.equal( logic.parseRoute( 'odoowoo/12-test-shop/settings' ).tab, 'settings' );
+	assert.equal( logic.routeOf( '12-shop', 'settings' ), 'odoowoo/12-shop/settings' );
+} );
