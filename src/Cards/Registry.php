@@ -184,7 +184,6 @@ final class Registry {
 			'consumerKey'    => __( 'Consumer Key', 'odoowoo-portal' ),
 			'wooUrlHelp' => __( 'The public https address of your store, for example https://shop.example.com. Local or private addresses are refused.', 'odoowoo-portal' ),
 			'wooKeyHelp' => __( 'From WooCommerce, Settings, Advanced, REST API. Create the key with Read/Write permission.', 'odoowoo-portal' ),
-			'wooSecretHelp' => __( 'Leave empty to keep the saved secret.', 'odoowoo-portal' ),
 			'consumerSecret' => __( 'Consumer Secret', 'odoowoo-portal' ),
 			'show'           => __( 'Show', 'odoowoo-portal' ),
 			'hide'           => __( 'Hide', 'odoowoo-portal' ),

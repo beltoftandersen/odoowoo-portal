@@ -79,7 +79,6 @@
 		var secret = ui.field( {
 			label: t.consumerSecret,
 			name: 'consumer_secret',
-			hint: t.wooSecretHelp,
 			type: 'password',
 			spellcheck: false,
 			reveal: { show: t.show, hide: t.hide }
