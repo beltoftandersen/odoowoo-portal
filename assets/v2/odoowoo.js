@@ -534,6 +534,7 @@
 			var d = known( 'odoowoo-store' );
 			var here;
 			var state;
+			var name = '';
 			if ( ! parsed ) {
 				return null;
 			}
@@ -549,9 +550,13 @@
 			}
 			here = on && 'odoowoo-store' === on.name && on.live && on.live.store === parsed.store ? on.live : null;
 			state = here ? logic.pageState( here ) : null;
+			// Opened from the list: the row that was clicked already says the store's name.
+			if ( ! state && on && 'odoowoo' === on.name && on.live ) {
+				name = logic.storeName( on.live.licenses, parsed.store );
+			}
 			return ui.frame( {
 				back: { href: ctx.routeUrl( 'odoowoo' ), label: d.back, v2: true },
-				title: state && 'ok' === state.kind ? state.name : '',
+				title: state && 'ok' === state.kind ? state.name : name,
 				status:
 					state && 'ok' === state.kind
 						? ui.status( state.enabled ? 'ok' : 'off', say( d, state.enabled ? 'active' : 'paused' ) )

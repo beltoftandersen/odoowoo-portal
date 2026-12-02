@@ -68,6 +68,19 @@
 		} );
 	}
 
+	/* The name of the store in the list on screen (a store opened from the list is named before its data has come), or ''. */
+	function storeName( licenses, store ) {
+		var name = '';
+		( Array.isArray( licenses ) ? licenses : [] ).forEach( function ( license ) {
+			( isObject( license ) && Array.isArray( license.dashboards ) ? license.dashboards : [] ).forEach( function ( row ) {
+				if ( isObject( row ) && row.store === store && 'string' === typeof row.name ) {
+					name = row.name;
+				}
+			} );
+		} );
+		return name;
+	}
+
 	/* The reason a setting is switched off is shown under it, unless the setting's own help already says the same sentence. */
 	function reasonShown( off, reason, help ) {
 		return !! off && 'string' === typeof reason && '' !== reason && String( help || '' ).indexOf( reason ) < 0;
@@ -201,6 +214,7 @@
 		visibleTabs: visibleTabs,
 		tabGate: tabGate,
 		reasonShown: reasonShown,
+		storeName: storeName,
 		pageState: pageState,
 		outcome: outcome,
 		syncEnd: syncEnd,

@@ -214,3 +214,11 @@ test( 'the reason a setting is off is not said twice when its help already says 
 	assert.equal( logic.reasonShown( true, '', 'Help.' ), false );
 	assert.equal( logic.reasonShown( true, undefined, undefined ), false );
 } );
+
+test( 'a store opened from the list is named by its row', () => {
+	const licenses = [ { id: 12, dashboards: [ { id: 41, name: 'Test shop', store: '12-test-shop' }, { id: 42, name: 'Other', store: '12-other' } ] } ];
+
+	assert.equal( logic.storeName( licenses, '12-other' ), 'Other' );
+	assert.equal( logic.storeName( licenses, '13-other' ), '' );
+	assert.equal( logic.storeName( null, '12-other' ), '' );
+} );
