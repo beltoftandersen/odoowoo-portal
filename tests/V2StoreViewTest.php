@@ -523,6 +523,20 @@ final class V2StoreViewTest extends RestTestCase {
 		$this->assertSame( array_values( array_diff( array_keys( $found ), array() ) ), array_values( array_diff( $names, array( 'expiry_vat' ) ) ), 'The same fields in the same order.' );
 	}
 
+	public function test_every_odoo_setting_stands_in_one_group_that_has_a_heading(): void {
+		$groups = array_column( Words::odoo_settings_groups(), 'title', 'slug' );
+		$names  = array();
+
+		foreach ( Words::odoo_settings_fields() as $field ) {
+			$this->assertArrayHasKey( $field['group'], $groups, $field['name'] . ' is in a group without a heading.' );
+			$this->assertNotContains( $field['name'], $names, $field['name'] . ' is listed twice.' );
+			$names[] = $field['name'];
+		}
+
+		$this->assertCount( 30, $names, 'The classic form has thirty settings below the connection.' );
+		$this->assertSame( array( 'advanced' ), array_column( array_filter( Words::odoo_settings_groups(), static fn( $g ) => $g['folded'] ), 'slug' ) );
+	}
+
 	public function test_the_odoo_settings_fields_are_the_classic_forms_and_every_word_exists(): void {
 		$source = (string) file_get_contents( dirname( __DIR__ ) . '/templates/cards/odoo-settings.php' );
 		$t      = Words::merged( array( 'odoo-settings' ) );

@@ -62,7 +62,7 @@
 		function btn( kind, label ) {
 			var node = ui.button( {
 				label: label,
-				tone: 'primary',
+				tone: 'secondary',
 				disabled: ! write,
 				onClick: function () {
 					begin( kind );
@@ -156,7 +156,7 @@
 		}
 
 		function section( title, nodes ) {
-			return h( 'div', { class: 'v2-field' }, [ h( 'h4', { class: 'v2-strong' }, [ title ] ) ].concat( nodes ) );
+			return ui.group( title, nodes );
 		}
 
 		var brandNote = h( 'p', { class: 'v2-muted', hidden: brands }, [ t.brandsNotInPlan ] );

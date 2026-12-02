@@ -421,7 +421,6 @@
 		var built = '';
 		var load_ = null;
 		var form_;
-		var nodes = [];
 		var saveOnce;
 
 		function label( name ) {
@@ -506,7 +505,6 @@
 			}
 			fields[ f.name ] = field;
 			rows[ f.name ] = { node: node, reason: reason, spec: f, field: field };
-			nodes.push( node );
 		} );
 
 		function sync() {
@@ -563,6 +561,34 @@
 			} );
 		} );
 
+		/* The fields under the heading of their group, the folded group behind its heading; a field without a group stands first. */
+		function grouped() {
+			var out = [];
+			var left = spec.slice();
+			( env.d.groups || [] ).forEach( function ( g ) {
+				var own = [];
+				left = left.filter( function ( f ) {
+					if ( f.group === g.slug ) {
+						own.push( rows[ f.name ].node );
+						return false;
+					}
+					return true;
+				} );
+				if ( own.length ) {
+					out.push(
+						g.folded
+							? h( 'div', { class: 'v2-group' }, [ ui.disclosure( g.title, h( 'div', {}, own ) ) ] )
+							: ui.group( g.title, own )
+					);
+				}
+			} );
+			return left
+				.map( function ( f ) {
+					return rows[ f.name ].node;
+				} )
+				.concat( out );
+		}
+
 		checker = C.createChecker( env.cx, function ( now ) {
 			facts = now;
 			sync();
@@ -577,7 +603,7 @@
 		document.addEventListener( core.mapping.EVENT, function () {
 			checker.refresh();
 		} );
-		form_ = OW.form( nodes.concat( [ OW.actions( [ save ] ), page.node ] ), saveOnce );
+		form_ = OW.form( grouped().concat( [ OW.actions( [ save ] ), page.node ] ), saveOnce );
 		return form_;
 	};
 

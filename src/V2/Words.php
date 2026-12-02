@@ -135,37 +135,47 @@ final class Words {
 	 */
 	public static function odoo_settings_fields(): array {
 		$fields = array();
-		$check  = static function ( string $name ) use ( &$fields ): void {
-			$fields[] = array( 'name' => $name, 'kind' => 'check' );
-		};
-
-		foreach ( array( 'enable_auto_payment', 'enable_auto_payment_cn', 'enable_set_invoice_status', 'enable_reset_all_deliveries', 'enable_set_deliveries_to_waiting', 'enable_auto_complete_deliveries', 'price_includes_tax', 'order_incl_tax' ) as $name ) {
-			$check( $name );
-		}
-
-		foreach ( array( 'enable_brand_sync', 'enable_category_sync', 'enable_product_name_sync', 'enable_tag_sync', 'enable_image_sync', 'enable_price_sync', 'enable_barcode_sync' ) as $name ) {
-			$check( $name );
-		}
-
-		$fields[] = array(
-			'name'    => 'capture_stage',
-			'kind'    => 'select',
-			'options' => array( array( 'pending', 'optPending' ), array( 'on_hold', 'optOnHold' ), array( 'processing', 'optProcessing' ), array( 'completed', 'optCompleted' ) ),
+		$groups = array(
+			'payments'   => array( 'enable_auto_payment', 'enable_auto_payment_cn', 'enable_set_invoice_status', 'enable_invoice_push' ),
+			'deliveries' => array( 'enable_reset_all_deliveries', 'enable_set_deliveries_to_waiting', 'enable_auto_complete_deliveries' ),
+			'orders'     => array( 'capture_stage', 'confirm_pending_orders', 'price_includes_tax', 'order_incl_tax', 'odoo_order_pricelist_id' ),
+			'products'   => array( 'enable_brand_sync', 'enable_category_sync', 'enable_product_name_sync', 'enable_tag_sync', 'enable_image_sync', 'enable_price_sync', 'enable_barcode_sync', 'quantity_settings' ),
+			'advanced'   => array( 'stock_sku_meta_keys', 'stock_units_meta_keys', 'vat_meta_keys', 'line_text_meta_key', 'fee_quantity_meta_key', 'fee_price_meta_key', 'fee_uom_name', 'fee_rounding_name', 'credit_payment_ref', 'partner_lang_meta_key' ),
 		);
-		$check( 'confirm_pending_orders' );
-		$check( 'enable_invoice_push' );
-		$fields[] = array(
-			'name'    => 'quantity_settings',
-			'kind'    => 'select',
-			'options' => array( array( 'on_hand', 'optOnHand' ), array( 'forecast', 'optForecast' ), array( 'available', 'optAvailable' ) ),
+		$special = array(
+			'capture_stage'           => array(
+				'kind'    => 'select',
+				'options' => array( array( 'pending', 'optPending' ), array( 'on_hold', 'optOnHold' ), array( 'processing', 'optProcessing' ), array( 'completed', 'optCompleted' ) ),
+			),
+			'quantity_settings'       => array(
+				'kind'    => 'select',
+				'options' => array( array( 'on_hand', 'optOnHand' ), array( 'forecast', 'optForecast' ), array( 'available', 'optAvailable' ) ),
+			),
+			'odoo_order_pricelist_id' => array( 'kind' => 'pricelist' ),
 		);
-		$fields[] = array( 'name' => 'odoo_order_pricelist_id', 'kind' => 'pricelist' );
 
-		foreach ( array( 'stock_sku_meta_keys', 'stock_units_meta_keys', 'vat_meta_keys', 'line_text_meta_key', 'fee_quantity_meta_key', 'fee_price_meta_key', 'fee_uom_name', 'fee_rounding_name', 'credit_payment_ref', 'partner_lang_meta_key' ) as $name ) {
-			$fields[] = array( 'name' => $name, 'kind' => 'text' );
+		foreach ( $groups as $group => $names ) {
+			foreach ( $names as $name ) {
+				$fields[] = array( 'name' => $name, 'group' => $group ) + ( $special[ $name ] ?? array( 'kind' => 'advanced' === $group ? 'text' : 'check' ) );
+			}
 		}
 
 		return $fields;
+	}
+
+	/**
+	 * The groups of the Odoo settings form in the order they are shown, each with its heading. The last one is folded.
+	 *
+	 * @return array<int, array{slug: string, title: string, folded: bool}>
+	 */
+	public static function odoo_settings_groups(): array {
+		return array(
+			array( 'slug' => 'payments', 'title' => __( 'Payments and invoices', 'odoowoo-portal' ), 'folded' => false ),
+			array( 'slug' => 'deliveries', 'title' => __( 'Deliveries', 'odoowoo-portal' ), 'folded' => false ),
+			array( 'slug' => 'orders', 'title' => __( 'Orders and prices', 'odoowoo-portal' ), 'folded' => false ),
+			array( 'slug' => 'products', 'title' => __( 'Product sync', 'odoowoo-portal' ), 'folded' => false ),
+			array( 'slug' => 'advanced', 'title' => __( 'Order and invoice fields', 'odoowoo-portal' ), 'folded' => true ),
+		);
 	}
 
 	/**

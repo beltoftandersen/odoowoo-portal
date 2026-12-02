@@ -170,6 +170,7 @@ final class StoreView implements View {
 
 		if ( 'connections' === $tab ) {
 			$out['fields'] = Words::odoo_settings_fields();
+			$out['groups'] = Words::odoo_settings_groups();
 		}
 
 		if ( 'sync' === $tab ) {
