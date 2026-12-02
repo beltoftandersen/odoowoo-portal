@@ -68,6 +68,11 @@
 		} );
 	}
 
+	/* The reason a setting is switched off is shown under it, unless the setting's own help already says the same sentence. */
+	function reasonShown( off, reason, help ) {
+		return !! off && 'string' === typeof reason && '' !== reason && String( help || '' ).indexOf( reason ) < 0;
+	}
+
 	/* The Gift cards address of a store that has the tab off goes to the first tab (the classic area redirects the same way). */
 	function tabGate( tab, live ) {
 		return 'gift-cards' === tab && ! giftOn( live ) ? 'connections' : '';
@@ -165,7 +170,15 @@
 	function facts( live ) {
 		var l = live || {};
 		var detail = l.detail && l.detail.data ? l.detail.data : {};
-		return JSON.stringify( [ l.can_write, l.can_read, l.can_verify, l.brand_sync, l.license ? l.license.state : '', l.notice || '', detail.enabled ] );
+		return JSON.stringify( [
+			l.can_write,
+			l.can_read,
+			l.can_verify,
+			l.brand_sync,
+			l.license ? l.license.state : '',
+			l.notice || '',
+			detail.enabled
+		] );
 	}
 
 	function samePage( drawn, body ) {
@@ -187,6 +200,7 @@
 		giftOn: giftOn,
 		visibleTabs: visibleTabs,
 		tabGate: tabGate,
+		reasonShown: reasonShown,
 		pageState: pageState,
 		outcome: outcome,
 		syncEnd: syncEnd,

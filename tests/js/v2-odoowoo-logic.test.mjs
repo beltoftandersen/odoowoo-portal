@@ -206,3 +206,11 @@ test( 'a read in the background only renews the header when it is the same page'
 	assert.equal( logic.samePage( drawn, null ), false );
 	assert.equal( logic.samePage( drawn, { live: {} } ), false );
 } );
+
+test( 'the reason a setting is off is not said twice when its help already says it', () => {
+	assert.equal( logic.reasonShown( true, 'Requires a payment mapping.', 'Registers a payment. Requires a payment mapping.' ), false );
+	assert.equal( logic.reasonShown( true, 'Requires a payment mapping.', 'Registers a payment.' ), true );
+	assert.equal( logic.reasonShown( false, 'Requires a payment mapping.', '' ), false, 'A setting that is on has no reason.' );
+	assert.equal( logic.reasonShown( true, '', 'Help.' ), false );
+	assert.equal( logic.reasonShown( true, undefined, undefined ), false );
+} );

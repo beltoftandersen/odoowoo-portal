@@ -149,10 +149,18 @@ final class StoreView implements View {
 			$tabs[] = array( 'slug' => $slug, 'title' => $title );
 		}
 
+		$outline = array();
+
+		// The titles of every tab's cards: the page draws them at once when a tab is opened, before its data has come.
+		foreach ( Tabs::SLUGS as $slug ) {
+			$outline[ $slug ] = array_column( Words::card_list( $slug ), 'title' );
+		}
+
 		$out = array(
 			'api'   => $api,
 			'tab'   => $tab,
 			'tabs'  => $tabs,
+			'outline' => $outline,
 			'back'  => Words::title( 'dashboard-list' ),
 			'notFound' => \OdooWooPortal\Account\Area::not_found_text(),
 			'label' => __( 'Dashboard sections', 'odoowoo-portal' ),

@@ -521,8 +521,9 @@
 					off = undefined !== d.disabled[ f.name ];
 					row.field.input.checked = ! off && true === v[ f.name ];
 					row.field.input.disabled = ! can || off;
+					// The help of some settings already ends with the same sentence: it is then not said twice.
 					row.reason.textContent = off ? d.disabled[ f.name ] : '';
-					row.reason.hidden = ! off;
+					row.reason.hidden = ! logic.reasonShown( off, d.disabled[ f.name ], help( f.name ) );
 					row.node.hidden = d.hidden.indexOf( f.name ) >= 0;
 				} else if ( 'select' === f.kind ) {
 					row.field.input.value = 'string' === typeof v[ f.name ] ? v[ f.name ] : row.field.input.options[ 0 ].value;

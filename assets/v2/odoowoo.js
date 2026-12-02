@@ -526,6 +526,49 @@
 		partial: partial,
 		wait: function () {
 			return 0;
+		},
+		/* The page while it is read. The list: its heading. A store: the back link, the tabs and the titles of the tab's cards (the
+		 * same for every store, from the last answer), and the name and state when the customer is already in this store. */
+		frame: function ( route, ctx, known, on ) {
+			var parsed = logic.parseRoute( route );
+			var d = known( 'odoowoo-store' );
+			var here;
+			var state;
+			if ( ! parsed ) {
+				return null;
+			}
+			if ( 'list' === parsed.kind ) {
+				return ui.frame( { title: ctx.shell.ow_list, sections: [ null ] } );
+			}
+			if ( ! d || ! d.tabs ) {
+				return ui.frame( {
+					back: { href: ctx.routeUrl( 'odoowoo' ), label: ctx.shell.ow_list, v2: true },
+					tabs: 4,
+					sections: [ null, null ]
+				} );
+			}
+			here = on && 'odoowoo-store' === on.name && on.live && on.live.store === parsed.store ? on.live : null;
+			state = here ? logic.pageState( here ) : null;
+			return ui.frame( {
+				back: { href: ctx.routeUrl( 'odoowoo' ), label: d.back, v2: true },
+				title: state && 'ok' === state.kind ? state.name : '',
+				status:
+					state && 'ok' === state.kind
+						? ui.status( state.enabled ? 'ok' : 'off', say( d, state.enabled ? 'active' : 'paused' ) )
+						: null,
+				meta: here && here.license && here.license.plan ? [ here.license.plan ] : null,
+				tabs: {
+					label: d.label,
+					list: logic.visibleTabs( d.tabs, here || {} ).map( function ( tab ) {
+						return { slug: tab.slug, title: tab.title, href: ctx.routeUrl( logic.routeOf( parsed.store, tab.slug ) ) };
+					} ),
+					active: parsed.tab,
+					onSelect: function ( slug ) {
+						ctx.navigate( logic.routeOf( parsed.store, slug ), true );
+					}
+				},
+				sections: d.outline && Array.isArray( d.outline[ parsed.tab ] ) ? d.outline[ parsed.tab ] : [ null, null ]
+			} );
 		}
 	} );
 } )();

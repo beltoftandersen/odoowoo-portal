@@ -85,8 +85,10 @@ final class Hooks {
 
 			if ( is_readable( $file ) ) {
 				$files[] = array(
-					'file' => $file,
-					'url'  => plugins_url( $relative, ODOOWOO_PORTAL_FILE ),
+					'file'    => $file,
+					'url'     => plugins_url( $relative, ODOOWOO_PORTAL_FILE ),
+					// Loaded when an address of the area is opened, not on every page of the dashboard.
+					'segment' => StoreView::SEGMENT,
 				);
 			}
 		}
@@ -103,6 +105,7 @@ final class Hooks {
 	public static function strings( $words ): array {
 		$words              = is_array( $words ) ? $words : array();
 		$words['ow_title']  = __( 'OdooWoo', 'odoowoo-portal' );
+		$words['ow_list']   = Words::title( 'dashboard-list' );
 		$words['ow_failed'] = \OdooWooPortal\Django\Messages::generic();
 
 		return $words;
