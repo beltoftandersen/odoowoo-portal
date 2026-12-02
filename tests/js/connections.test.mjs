@@ -74,7 +74,7 @@ test( 'test_odoowoo_mistake_prefixes_in_use_marked', () => {
 
 test( 'test_odoowoo_mistake_callback_key_box_renders_when_key_exists', () => {
 	const set = odooConn.callbackBox( data( 'odoo_settings_saved' ).has_middleware_api_key );
-	assert.equal( set.text, 'Callback key is set' );
+	assert.equal( set.text, 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.' );
 	assert.equal( set.buttonLabel, 'Set up Odoo callbacks' );
 	assert.equal( set.isSet, true );
 
@@ -534,7 +534,7 @@ test( 'test_transfer_and_callbacks_wait_for_saved_changes', async () => {
 
 test( 'test_prefix_note_only_when_the_check_was_partial', () => {
 	boot();
-	assert.equal( wooSet.prefixNote( { used_prefixes_partial: true } ), 'Other licenses could not be checked. A prefix that is already taken will be refused when you save.' );
+	assert.equal( wooSet.prefixNote( { used_prefixes_partial: true } ), 'Other licenses could not be checked. Make sure no other dashboard of yours uses the same prefix.' );
 	for ( const v of [ false, undefined, null, 'true', 1 ] ) {
 		assert.equal( wooSet.prefixNote( { used_prefixes_partial: v } ), '', String( v ) );
 	}
@@ -543,5 +543,5 @@ test( 'test_prefix_note_only_when_the_check_was_partial', () => {
 	const partial = data( 'woo_keys_partial' );
 	assert.equal( partial.used_prefixes_partial, true );
 	assert.deepEqual( partial.used_prefixes, [ 'AB' ] );
-	assert.equal( wooSet.prefixNote( partial ), 'Other licenses could not be checked. A prefix that is already taken will be refused when you save.' );
+	assert.equal( wooSet.prefixNote( partial ), 'Other licenses could not be checked. Make sure no other dashboard of yours uses the same prefix.' );
 } );

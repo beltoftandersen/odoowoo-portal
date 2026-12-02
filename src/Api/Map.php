@@ -913,6 +913,8 @@ final class Map {
 				$status_text = __( 'Failed', 'odoowoo-portal' );
 			} elseif ( 'warning' === $status ) {
 				$status_text = __( 'Warning', 'odoowoo-portal' );
+			} elseif ( 'info' === $status ) {
+				$status_text = __( 'Note', 'odoowoo-portal' );
 			} else {
 				$status_text = __( 'Unknown', 'odoowoo-portal' );
 			}

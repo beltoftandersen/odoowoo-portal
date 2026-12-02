@@ -19,15 +19,18 @@ $odoowoo_uid = wp_unique_id( 'odoowoo-odoo-' );
 <form class="odoowoo-form" novalidate>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-url"><?php echo $odoowoo_s( 'odooUrl' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the closure. ?></label>
-		<input type="url" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url" name="odoo_url" autocomplete="off" placeholder="https://" />
+		<input type="url" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url" name="odoo_url" autocomplete="off" placeholder="https://" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-url-help" />
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url-help"><?php echo $odoowoo_s( 'odooUrlHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-db"><?php echo $odoowoo_s( 'database' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
-		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-db" name="odoo_db" autocomplete="off" spellcheck="false" />
+		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-db" name="odoo_db" autocomplete="off" spellcheck="false" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-db-help" />
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-db-help"><?php echo $odoowoo_s( 'odooDbHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-user"><?php echo $odoowoo_s( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
-		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-user" name="odoo_user" autocomplete="off" spellcheck="false" />
+		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-user" name="odoo_user" autocomplete="off" spellcheck="false" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-user-help" />
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-user-help"><?php echo $odoowoo_s( 'odooUserHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-password"><?php echo $odoowoo_s( 'password' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>

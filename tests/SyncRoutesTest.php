@@ -536,6 +536,7 @@ final class SyncRoutesTest extends RestTestCase {
 			array( 'woocommerce_order_id' => 'A-28', 'odoo_order_id' => null, 'status' => 'warning', 'synced_at' => '2026-10-19T10:00:00Z', 'log' => null ),
 			array( 'woocommerce_order_id' => 'A-27', 'odoo_order_id' => null, 'status' => 'error', 'synced_at' => '2026-10-18T10:00:00Z', 'log' => '' ),
 			array( 'woocommerce_order_id' => 'A-26', 'odoo_order_id' => null, 'status' => 'mystery', 'synced_at' => '2026-10-17T10:00:00Z', 'log' => 'x' ),
+			array( 'woocommerce_order_id' => 'A-25', 'odoo_order_id' => null, 'status' => 'info', 'synced_at' => '2026-10-16T10:00:00Z', 'log' => 'No payment method mapping found.' ),
 		);
 		$this->fake_django( fn() => array( 200, $rows ) );
 
@@ -545,9 +546,9 @@ final class SyncRoutesTest extends RestTestCase {
 
 		$this->assertSame( 200, $res->get_status() );
 		$this->assertSame( '/api/dashboards/7/order-syncs/', $call['path_and_query'] );
-		$this->assertSame( array( 'A-30', 'A-29', 'A-28', 'A-27', 'A-26' ), array_column( $data, 'woocommerce_order_id' ), 'Django order, not re-sorted.' );
-		$this->assertSame( array( 'Synced', 'Failed', 'Warning', 'Failed', 'Unknown' ), array_column( $data, 'status_text' ) );
-		$this->assertSame( array( 'Order synced.', 'This item was not synced.', '', 'This item was not synced.', 'This item was not synced.' ), array_column( $data, 'log' ), 'A failed, error or unknown row never carries Django\'s text.' );
+		$this->assertSame( array( 'A-30', 'A-29', 'A-28', 'A-27', 'A-26', 'A-25' ), array_column( $data, 'woocommerce_order_id' ), 'Django order, not re-sorted.' );
+		$this->assertSame( array( 'Synced', 'Failed', 'Warning', 'Failed', 'Unknown', 'Note' ), array_column( $data, 'status_text' ), 'Status info is a note, not unknown.' );
+		$this->assertSame( array( 'Order synced.', 'This item was not synced.', '', 'This item was not synced.', 'This item was not synced.', 'No payment method mapping found.' ), array_column( $data, 'log' ), 'A failed, error or unknown row never carries Django\'s text.' );
 		$this->assertSame( 'success', $data[0]['status'] );
 		$this->assertSame( 'S0030', $data[0]['odoo_order_id'] );
 		$this->assertSame( '', $data[1]['odoo_order_id'] );

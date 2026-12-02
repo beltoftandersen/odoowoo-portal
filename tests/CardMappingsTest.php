@@ -44,8 +44,20 @@ final class CardMappingsTest extends RestTestCase {
 		$configs = array_map( static fn( $json ) => json_decode( html_entity_decode( $json, ENT_QUOTES ), true ), $matches[1] );
 		$this->assertSame( array( 'order-pricelist-mappings', 'order-currency-mappings' ), array_column( $configs, 'route' ) );
 		$this->assertSame( array( 'currency_code', 'odoo_pricelist_id' ), array_column( $configs[1]['columns'], 'key' ) );
-		$this->assertStringContainsString( 'Leave empty to keep current behaviour', $html );
+		$this->assertStringContainsString( 'a row for the order&#039;s currency is used before the rules above', strtolower( $html ) );
 		$this->assertSame( array(), $configs[1]['saved'] );
+	}
+
+	public function test_every_mapping_config_has_an_intro_and_the_classic_card_prints_it(): void {
+		foreach ( array_merge( Mappings::CARDS, array( 'order-currency-mappings' ) ) as $card ) {
+			$intro = Mappings::config( $card )['intro'];
+
+			$this->assertNotSame( '', $intro, $card );
+			$this->assertLessThanOrEqual( 3, preg_match_all( '/[.;] [A-Z]/', $intro ) + 1, $card . ': at most three sentences.' );
+			$this->assertStringNotContainsString( "\u{2014}", $intro, $card );
+		}
+
+		$this->assertStringContainsString( esc_html( Mappings::config( 'payment-mappings' )['intro'] ), $this->render( 'payment-mappings' ) );
 	}
 
 	/**

@@ -198,6 +198,7 @@
 				h( 'p', { class: 'v2-strong' }, [ w.noteHead ] ),
 				lines( w.note ),
 				OW.actions( [ loadBtn ] ),
+				h( 'p', { class: 'v2-muted' }, [ w.hLoadLists ] ),
 				h( 'div', {}, nodes ),
 				h( 'div', { class: 'v2-details' }, [
 					h( 'h4', { class: 'v2-strong' }, [ w.expiryLegend ] ),

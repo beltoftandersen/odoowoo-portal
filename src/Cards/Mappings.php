@@ -208,7 +208,7 @@ final class Mappings {
 						array(
 							'key'       => 'payment_ref_meta_keys',
 							'label'     => __( 'Payment reference meta keys', 'odoowoo-portal' ),
-							'hint'      => __( 'Order meta keys, separated by commas. At most 500 characters.', 'odoowoo-portal' ),
+							'hint'      => __( 'Order meta keys, separated by commas. The first key with a value is the payment reference, and a + joins two values. Without a value, the WooCommerce transaction id is used.', 'odoowoo-portal' ),
 							'type'      => 'text',
 							'maxLength' => 500,
 							'required'  => false,
@@ -355,7 +355,8 @@ final class Mappings {
 									'label' => __( 'Subtract the product tax', 'odoowoo-portal' ),
 								),
 							),
-							'as_is'
+							'as_is',
+							array( 'hint' => __( 'Uses the customer tax rate of the product\'s tax class from your tax mappings. Add adds the rate to the Odoo price, Subtract takes it off.', 'odoowoo-portal' ) )
 						),
 						array(
 							'key'      => 'require_explicit_rule',
@@ -406,7 +407,8 @@ final class Mappings {
 									'label' => __( 'Available', 'odoowoo-portal' ),
 								),
 							),
-							'available'
+							'available',
+							array( 'hint' => __( 'On hand is the stock in the location, Forecast is on hand plus incoming minus outgoing, and Available is on hand minus outgoing.', 'odoowoo-portal' ) )
 						),
 						self::choice(
 							'target_field',
@@ -503,7 +505,35 @@ final class Mappings {
 				return array();
 		}
 
+		$config['intro'] = self::intro( $card );
+
 		return $config;
+	}
+
+	/**
+	 * The sentence or two that open a mapping card: what is mapped, where it is used and what an unmatched order or product gets.
+	 *
+	 * @param string $card Card name.
+	 */
+	private static function intro( string $card ): string {
+		switch ( $card ) {
+			case 'payment-mappings':
+				return __( 'Registers the payment of a synced order in Odoo, in the journal that matches the order\'s WooCommerce payment method. An order whose payment method has no row here is still created, but its payment is not registered. Needs Enable auto payments on invoices to be on.', 'odoowoo-portal' );
+			case 'tax-mappings':
+				return __( 'Links each WooCommerce tax class to an Odoo customer tax and supplier tax, used when products are synced to Odoo. Orders use the customer tax on shipping and fee lines only; product lines keep the tax of the Odoo product. Price sync uses the customer tax rate, and treats a class with no row as 0%.', 'odoowoo-portal' );
+			case 'price-mappings':
+				return __( 'Sets which Odoo price goes into which WooCommerce price field when you run Sync prices. Products are matched by SKU and the WooCommerce value is overwritten. Needs Let Odoo control prices in WooCommerce to be on.', 'odoowoo-portal' );
+			case 'stock-mappings':
+				return __( 'Sets which Odoo location\'s stock goes into which WooCommerce field when you run Sync stock. Products are matched by SKU and the WooCommerce value is overwritten. Without rows, the Quantity setting of the Odoo settings is written to the stock quantity.', 'odoowoo-portal' );
+			case 'order-route-mappings':
+				return __( 'Puts an Odoo route on the lines of a new order when the WooCommerce order has the given meta key with the given value. Capital letters and spaces around the value are ignored, and the oldest matching row wins. An order that matches no row gets no route, and Odoo handles it as usual.', 'odoowoo-portal' );
+			case 'order-pricelist-mappings':
+				return __( 'Sets the Odoo pricelist of a new order when the WooCommerce order has the given meta key with the given value. Capital letters and spaces around the value are ignored, and the oldest matching row wins. An order that matches no row uses the pricelist from the Odoo settings, or else the one Odoo takes from the customer.', 'odoowoo-portal' );
+			case 'order-currency-mappings':
+				return __( 'Optional. A row for the order\'s currency is used before the rules above. If you add any row, an order in a currency without a row is not created.', 'odoowoo-portal' );
+		}
+
+		return '';
 	}
 
 	/**

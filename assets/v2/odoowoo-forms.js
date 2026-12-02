@@ -67,11 +67,19 @@
 		var C = core.wooConnection;
 		var page = OW.host();
 		var transferred = false;
-		var url = ui.field( { label: t.storeUrl, name: 'woocommerce_url', type: 'url', placeholder: 'https://', spellcheck: false } );
-		var key = ui.field( { label: t.consumerKey, name: 'consumer_key', spellcheck: false } );
+		var url = ui.field( {
+			label: t.storeUrl,
+			name: 'woocommerce_url',
+			type: 'url',
+			placeholder: 'https://',
+			hint: t.wooUrlHelp,
+			spellcheck: false
+		} );
+		var key = ui.field( { label: t.consumerKey, name: 'consumer_key', hint: t.wooKeyHelp, spellcheck: false } );
 		var secret = ui.field( {
 			label: t.consumerSecret,
 			name: 'consumer_secret',
+			hint: t.wooSecretHelp,
 			type: 'password',
 			spellcheck: false,
 			reveal: { show: t.show, hide: t.hide }
@@ -194,8 +202,8 @@
 		var s = env.woo;
 		var C = core.wooSettings;
 		var page = OW.host();
-		var stock = ui.check( { label: t.enableStock, name: 'enable_stock_update', disabled: ! env.perms.canWrite } );
-		var close = ui.check( { label: t.closeOrders, name: 'change_status_delivery', disabled: ! env.perms.canWrite } );
+		var stock = ui.check( { label: t.enableStock, hint: t.stockHelp, name: 'enable_stock_update', disabled: ! env.perms.canWrite } );
+		var close = ui.check( { label: t.closeOrders, hint: t.closeHelp, name: 'change_status_delivery', disabled: ! env.perms.canWrite } );
 		var prefix = ui.field( { kind: 'select', label: t.orderPrefix, name: 'prefix', hint: t.prefixHelp, options: [] } );
 		var fields = { enable_stock_update: stock, change_status_delivery: close, prefix: prefix };
 		var partial = h( 'p', { class: 'v2-muted', role: 'status', hidden: true } );
@@ -268,9 +276,16 @@
 		var s = env.odoo;
 		var C = core.odooConnection;
 		var page = OW.host();
-		var url = ui.field( { label: t.odooUrl, name: 'odoo_url', type: 'url', placeholder: 'https://', spellcheck: false } );
-		var db = ui.field( { label: t.database, name: 'odoo_db', spellcheck: false } );
-		var user = ui.field( { label: t.user, name: 'odoo_user', spellcheck: false } );
+		var url = ui.field( {
+			label: t.odooUrl,
+			name: 'odoo_url',
+			type: 'url',
+			placeholder: 'https://',
+			hint: t.odooUrlHelp,
+			spellcheck: false
+		} );
+		var db = ui.field( { label: t.database, name: 'odoo_db', hint: t.odooDbHelp, spellcheck: false } );
+		var user = ui.field( { label: t.user, name: 'odoo_user', hint: t.odooUserHelp, spellcheck: false } );
 		var pass = ui.field( {
 			label: t.password,
 			name: 'odoo_password',

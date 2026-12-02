@@ -148,25 +148,34 @@ final class Words {
 		return array(
 			'secBrands'      => __( 'Brands', 'odoowoo-portal' ),
 			'btnBrands'      => __( 'Sync brands', 'odoowoo-portal' ),
+			'helpBrands'     => __( 'Copies the brands of your WooCommerce store to Odoo, by name. A brand that already exists in Odoo is left as it is. Needs Sync brands to Odoo to be on, and the product brand module in Odoo.', 'odoowoo-portal' ),
 			'secCategories'  => __( 'Categories', 'odoowoo-portal' ),
 			'btnCategories'  => __( 'Sync categories', 'odoowoo-portal' ),
+			'helpCategories' => __( 'Copies the categories of your WooCommerce store to Odoo, with their parents. A category that already exists in Odoo, with the same name and parent, is left as it is and counted as skipped. Needs Sync categories to Odoo to be on.', 'odoowoo-portal' ),
 			'secProducts'    => __( 'Products, stock, prices and barcodes', 'odoowoo-portal' ),
 			'lblProducts'    => __( 'Product ids, separated by commas', 'odoowoo-portal' ),
 			'phProducts'     => __( 'Example: 123, 456, 789', 'odoowoo-portal' ),
-			'helpProducts'   => __( 'Leave empty to sync all products.', 'odoowoo-portal' ),
+			'helpProducts'   => __( 'WooCommerce product ids. Leave empty to sync all products. The ids apply to products, stock, prices and barcodes.', 'odoowoo-portal' ),
 			'btnProducts'    => __( 'Sync products', 'odoowoo-portal' ),
+			'helpBtnProducts' => __( 'Copies WooCommerce products to Odoo, matched by SKU. A new SKU creates the product in Odoo, an existing one is updated. Name, category, tags, image and brand follow the Odoo settings, and the price and barcode are not written while Odoo controls them.', 'odoowoo-portal' ),
 			'btnStock'       => __( 'Sync stock', 'odoowoo-portal' ),
+			'helpBtnStock'   => __( 'Copies stock from Odoo to WooCommerce, matched by SKU. It overwrites the WooCommerce stock quantity, using your stock mappings, or the Quantity setting if there are none. Products that are not in Odoo are left as they are.', 'odoowoo-portal' ),
 			'btnPrices'      => __( 'Sync prices', 'odoowoo-portal' ),
+			'helpBtnPrices'  => __( 'Copies prices from Odoo to WooCommerce, matched by SKU, as set in your price mappings. It overwrites the mapped WooCommerce price fields. Needs Let Odoo control prices in WooCommerce to be on, and at least one price mapping.', 'odoowoo-portal' ),
 			'btnBarcodes'    => __( 'Sync barcodes', 'odoowoo-portal' ),
+			'helpBtnBarcodes' => __( 'Copies barcodes from Odoo to the GTIN, UPC, EAN or ISBN field of WooCommerce, matched by SKU. A product without a barcode in Odoo is left as it is. Needs Let Odoo control barcodes in WooCommerce to be on.', 'odoowoo-portal' ),
 			'secOrders'      => __( 'Orders', 'odoowoo-portal' ),
 			'lblOrders'      => __( 'Order ids, separated by commas', 'odoowoo-portal' ),
 			'phOrders'       => __( 'Example: 1051, 1052', 'odoowoo-portal' ),
 			'helpOrders'     => __( 'Or choose a start and end date. Order ids win when both are given.', 'odoowoo-portal' ),
 			'lblFrom'        => __( 'From', 'odoowoo-portal' ),
 			'lblTo'          => __( 'To', 'odoowoo-portal' ),
+			'helpDates'      => __( 'Both dates are included. They are calendar days in your store\'s time zone.', 'odoowoo-portal' ),
 			'btnOrders'      => __( 'Sync orders', 'odoowoo-portal' ),
+			'helpBtnOrders'  => __( 'Copies WooCommerce orders to Odoo. An order that already exists in Odoo, a cancelled order and an order that has not reached the status set in Capture order at status are skipped and not changed. Processing and Completed orders also get an invoice, and a payment when auto payments are on.', 'odoowoo-portal' ),
 		);
 	}
+
 
 	/**
 	 * The fields of the Odoo settings card in the order of the classic template: name and kind (check, select, pricelist, text). The
@@ -227,7 +236,7 @@ final class Words {
 	 */
 	public static function gift_fields(): array {
 		return array(
-			array( 'name' => 'enabled', 'kind' => 'check', 'label' => 'lEnabled' ),
+			array( 'name' => 'enabled', 'kind' => 'check', 'label' => 'lEnabled', 'help' => 'hEnabled' ),
 			array( 'name' => 'sale_tax_id', 'kind' => 'select', 'label' => 'lSaleTax', 'help' => 'hSaleTax' ),
 			array( 'name' => 'redeem_journal_id', 'kind' => 'select', 'label' => 'lRedeemJournal', 'help' => 'hRedeemJournal' ),
 			array( 'name' => 'sale_line_meta_key', 'kind' => 'text', 'label' => 'lSaleLine', 'help' => 'hSaleLine', 'placeholder' => '_bgcw_amount' ),
@@ -253,8 +262,9 @@ final class Words {
 	 */
 	public static function gift_words(): array {
 		return array(
-			'intro'          => __( 'A gift card is a multi-purpose voucher: it is sold without VAT and taxed when it is spent. With this on, a card sold in WooCommerce is invoiced at the exempt tax below and booked against the gift card liability account, and the value spent from a paid card is settled from the gift card journal instead of the shopper\'s payment method, so the goods still carry their own VAT.', 'odoowoo-portal' ),
+			'intro'          => __( 'A gift card is a multi-purpose voucher: it is sold without VAT and taxed when it is spent. With this on, a card sold in WooCommerce is invoiced with the exempt tax below. When a bought card is spent, the amount is registered as a payment from the gift card journal, so the goods carry their own VAT. This payment is made only when automatic payment is on in the Odoo settings. A card that was given away is treated as a discount.', 'odoowoo-portal' ),
 			'loadLists'      => __( 'Load taxes, journals and accounts', 'odoowoo-portal' ),
+			'hLoadLists'     => __( 'Reads the taxes, journals and accounts from Odoo with the saved connection and replaces the lists saved here. Run it again if you add something in Odoo.', 'odoowoo-portal' ),
 			'noteHead'       => __( 'Before turning this on, three things have to exist in Odoo.', 'odoowoo-portal' ),
 			'note'           => array(
 				__( 'A 0% sale tax with Moloni exemption reason M99, separate from the IVA0 used for intra-EU sales.', 'odoowoo-portal' ),
@@ -262,6 +272,7 @@ final class Words {
 				__( 'A journal that settles against that same account, which is where redeemed card value is paid from.', 'odoowoo-portal' ),
 			),
 			'lEnabled'       => __( 'Book gift cards this way', 'odoowoo-portal' ),
+			'hEnabled'       => __( 'Needs an exempt sale tax and a gift card journal chosen below. Takes effect for orders that sync after you save.', 'odoowoo-portal' ),
 			'lSaleTax'       => __( 'Exempt tax for card sales', 'odoowoo-portal' ),
 			'hSaleTax'       => __( 'Every sale tax is listed, not only the 0% ones, so a wrong choice is visible rather than hidden. Pick the M99 one.', 'odoowoo-portal' ),
 			'lRedeemJournal' => __( 'Gift card journal', 'odoowoo-portal' ),
@@ -271,19 +282,19 @@ final class Words {
 			'lProductCodes'  => __( 'Gift card product codes', 'odoowoo-portal' ),
 			'hProductCodes'  => __( 'Comma separated SKUs that are gift cards even when the line meta is missing. Leave empty to rely on the meta key alone.', 'odoowoo-portal' ),
 			'lRedeemMeta'    => __( 'Redemption order meta key', 'odoowoo-portal' ),
-			'hRedeemMeta'    => __( 'The order meta listing which card paid how much of this order.', 'odoowoo-portal' ),
+			'hRedeemMeta'    => __( 'The order meta that lists which card paid how much. Several keys can be listed, separated by commas, and the first one with a value is used.', 'odoowoo-portal' ),
 			'lCardApi'       => __( 'Card lookup API path', 'odoowoo-portal' ),
 			'hCardApi'       => __( 'The WordPress REST path the card code is appended to, used to ask whether the card was paid for.', 'odoowoo-portal' ),
 			'lPaidFlag'      => __( 'Paid flag field', 'odoowoo-portal' ),
 			'hPaidFlag'      => __( 'The field in that response saying the card was bought rather than given away. Only a paid card is settled from the journal.', 'odoowoo-portal' ),
 			'expiryLegend'   => __( 'Expired cards', 'odoowoo-portal' ),
-			'expiryIntro'    => __( 'A card that expires without being spent leaves its value in the gift card liability account for good: money the shop has, booked as money it owes. With this on, a nightly sweep releases each expired card with one journal entry and records that it did, so no card is released twice.', 'odoowoo-portal' ),
+			'expiryIntro'    => __( 'A card that expires without being spent leaves its value in the gift card liability account. With this on, OdooWoo checks once a night for expired cards that were bought and releases the balance of each with one journal entry. Cards that were given away are skipped, each card is released once, and the entry is dated the day it is posted.', 'odoowoo-portal' ),
 			'expiryNoteHead' => __( 'What each release posts.', 'odoowoo-portal' ),
 			'expiryNote'     => array(
 				__( 'Debit: the gift card liability account, by the balance left on the card. This is the account the sale credited, coming back down.', 'odoowoo-portal' ),
 				__( 'Credit: the breakage income account, by the same amount. This is where money the shop was paid for goods nobody collected turns into income.', 'odoowoo-portal' ),
 				__( 'The two lines are equal, so the entry carries no VAT and shows on no tax report.', 'odoowoo-portal' ),
-				__( 'This cannot be turned on until Book gift cards this way is on, because the liability account it releases from holds nothing otherwise. Nothing is released until a daily task is also installed on the server.', 'odoowoo-portal' ),
+				__( 'This cannot be turned on until Book gift cards this way is on, because the liability account holds nothing otherwise. The release runs automatically once a night.', 'odoowoo-portal' ),
 			),
 			'lSweep'         => __( 'Release the value of expired cards', 'odoowoo-portal' ),
 			'lDebit'         => __( 'Account to debit, the gift card liability', 'odoowoo-portal' ),
@@ -296,11 +307,11 @@ final class Words {
 			'vatNone'        => __( 'No VAT', 'odoowoo-portal' ),
 			'hVat'           => __( 'Fixed for now. Splitting a release into net and VAT is not implemented, because the VAT would be posted without the tags Odoo tax reports and SAF-T are read from, and so would appear on neither.', 'odoowoo-portal' ),
 			'lExpiryApi'     => __( 'Card listing API path', 'odoowoo-portal' ),
-			'hExpiryApi'     => __( 'The WordPress REST path the sweep pages through to find expired cards.', 'odoowoo-portal' ),
+			'hExpiryApi'     => __( 'The WordPress REST path the sweep pages through to find expired cards. The listing must give id, code, balance, status, created_at and the paid flag for each card.', 'odoowoo-portal' ),
 			'lStatuses'      => __( 'Statuses that mean expired', 'odoowoo-portal' ),
 			'hStatuses'      => __( 'Comma separated, matched without regard to capitals. Which word a dead card carries is the plugin\'s business and can be more than one.', 'odoowoo-portal' ),
 			'lMinBalance'    => __( 'Smallest balance to release', 'odoowoo-portal' ),
-			'hMinBalance'    => __( 'Balances at or below this are left alone. A cent of dust on a dead card is not worth an entry with a name on it. Zero releases everything.', 'odoowoo-portal' ),
+			'hMinBalance'    => __( 'Cards with a balance at or below this are left alone. Zero releases every card that has a balance.', 'odoowoo-portal' ),
 			'save'           => __( 'Save', 'odoowoo-portal' ),
 		);
 	}

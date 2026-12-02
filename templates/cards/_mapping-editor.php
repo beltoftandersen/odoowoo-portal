@@ -17,6 +17,9 @@ $odoowoo_read   = $ctx->calls_allowed();
 $odoowoo_write  = $ctx->can_write();
 
 ?>
+<?php if ( '' !== (string) ( $odoowoo_config['intro'] ?? '' ) && 'order-currency-mappings' !== $odoowoo_card ) : ?>
+	<p class="odoowoo-help"><?php echo esc_html( (string) $odoowoo_config['intro'] ); ?></p>
+<?php endif; ?>
 <div class="odoowoo-mapping" data-config="<?php echo esc_attr( (string) wp_json_encode( $odoowoo_config ) ); ?>">
 	<?php if ( array() !== $odoowoo_config['loaders'] ) : ?>
 		<p class="odoowoo-mapping__loaders">

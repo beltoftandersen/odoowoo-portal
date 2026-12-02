@@ -19,18 +19,21 @@ $odoowoo_uid = wp_unique_id( 'odoowoo-woo-' );
 <form class="odoowoo-form" novalidate>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-url"><?php echo $odoowoo_s( 'storeUrl' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the closure. ?></label>
-		<input type="url" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url" name="woocommerce_url" autocomplete="off" placeholder="https://" />
+		<input type="url" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url" name="woocommerce_url" autocomplete="off" placeholder="https://" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-url-help" />
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-url-help"><?php echo $odoowoo_s( 'wooUrlHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-key"><?php echo $odoowoo_s( 'consumerKey' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
-		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-key" name="consumer_key" autocomplete="off" spellcheck="false" />
+		<input type="text" id="<?php echo esc_attr( $odoowoo_uid ); ?>-key" name="consumer_key" autocomplete="off" spellcheck="false" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-key-help" />
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-key-help"><?php echo $odoowoo_s( 'wooKeyHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<div class="odoowoo-field">
 		<label for="<?php echo esc_attr( $odoowoo_uid ); ?>-secret"><?php echo $odoowoo_s( 'consumerSecret' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
 		<span class="odoowoo-secret">
-			<input type="password" id="<?php echo esc_attr( $odoowoo_uid ); ?>-secret" name="consumer_secret" autocomplete="new-password" spellcheck="false" />
+			<input type="password" id="<?php echo esc_attr( $odoowoo_uid ); ?>-secret" name="consumer_secret" autocomplete="new-password" spellcheck="false" aria-describedby="<?php echo esc_attr( $odoowoo_uid ); ?>-secret-help" />
 			<button type="button" class="odoowoo-button odoowoo-button--secondary odoowoo-reveal" aria-controls="<?php echo esc_attr( $odoowoo_uid ); ?>-secret" aria-pressed="false"><?php echo $odoowoo_s( 'show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</span>
+		<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-secret-help"><?php echo $odoowoo_s( 'wooSecretHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	</div>
 	<p class="odoowoo-help" id="<?php echo esc_attr( $odoowoo_uid ); ?>-help"><?php echo $odoowoo_s( 'wooVerifyHelp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 	<p class="odoowoo-badges">

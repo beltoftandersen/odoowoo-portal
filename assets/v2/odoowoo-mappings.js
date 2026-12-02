@@ -209,6 +209,9 @@
 			var list = marksList();
 			var again;
 			ui.clear( box );
+			if ( config.intro ) {
+				box.appendChild( h( 'p', { class: 'v2-muted' }, [ config.intro ] ) );
+			}
 			if ( config.loaders && config.loaders.length ) {
 				box.appendChild( h( 'div', { class: 'v2-toolbar' }, config.loaders.map( loaderButton ) ) );
 			}

@@ -12,7 +12,7 @@
 
 	var t = core.translator( {
 		selectPrefix: 'Select an order prefix',
-		prefixesPartial: 'Other licenses could not be checked. A prefix that is already taken will be refused when you save.',
+		prefixesPartial: 'Other licenses could not be checked. Make sure no other dashboard of yours uses the same prefix.',
 		prefixTaken: '%s (already used by another of your dashboards)',
 		saveWooFirst: 'Save your WooCommerce connection first.',
 	} );

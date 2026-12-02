@@ -251,6 +251,7 @@ test( 'test_log_row_uses_status_text_and_unknown_gets_text', () => {
 	assert.equal( logs.rowView( { woocommerce_order_id: '1', status: 'x' } ).badge, 'Unknown' );
 	assert.equal( logs.rowView( { woocommerce_order_id: '1', status: 'success', status_text: '' } ).badge, 'Unknown' );
 	assert.equal( logs.rowView( null ).badge, 'Unknown' );
+	assert.equal( logs.rowView( { woocommerce_order_id: '1', status: 'info', status_text: 'Note' } ).badge, 'Note' );
 } );
 
 const FIXED = 'This item was not synced.';

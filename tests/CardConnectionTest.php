@@ -98,7 +98,7 @@ final class CardConnectionTest extends RestTestCase {
 		$this->assertMatchesRegularExpression( '#<input[^>]*type="checkbox"[^>]*name="enable_stock_update"#', $settings );
 		$this->assertMatchesRegularExpression( '#<input[^>]*type="checkbox"[^>]*name="change_status_delivery"#', $settings );
 		$this->assertMatchesRegularExpression( '#<select[^>]*name="prefix"#', $settings );
-		foreach ( array( 'Update stock when orders sync', 'Close Woo orders when Odoo delivery completes', 'Order prefix' ) as $label ) {
+		foreach ( array( 'Update WooCommerce stock when Odoo stock changes', 'Close Woo orders when Odoo delivery completes', 'Order prefix' ) as $label ) {
 			$this->assertStringContainsString( $label, $settings );
 		}
 		$this->assert_fields_labelled( $settings );
@@ -148,7 +148,7 @@ final class CardConnectionTest extends RestTestCase {
 
 		Renderer::reset();
 		$this->assertMatchesRegularExpression( '#<button[^>]*data-action="transfer"[^>]*disabled[^>]*>\s*Transfer webhooks#', $this->render_as_owner( 'woo-connection' ) );
-		$this->assertStringContainsString( 'Verify also saves the URL and keys.', $woo['wooVerifyHelp'] );
+		$this->assertStringContainsString( 'saves them only if that works', $woo['wooVerifyHelp'] );
 		$this->assertSame( 'Saved', $woo['badgeSaved'] );
 		$this->assertSame( 'Verified', $woo['badgeVerified'] );
 		$this->assertSame( 'Webhooks transferred', $woo['badgeWebhooks'] );
@@ -160,14 +160,14 @@ final class CardConnectionTest extends RestTestCase {
 		$this->assertMatchesRegularExpression( '#<p[^>]*class="[^"]*odoowoo-callback-box[^"]*"[^>]*role="status"#', $html );
 		$this->assertMatchesRegularExpression( '#<button[^>]*data-action="callbacks"[^>]*>\s*Set up Odoo callbacks\s*<#', $html );
 		$this->assertStringNotContainsString( 'Copy', $html, 'The key is never shown or copied.' );
-		$this->assertSame( 'Callback key is set', Registry::cards()['odoo-connection']['strings']['callbackSet'] );
+		$this->assertSame( 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.', Registry::cards()['odoo-connection']['strings']['callbackSet'] );
 		$this->assertSame( 'No callback key yet', Registry::cards()['odoo-connection']['strings']['callbackNone'] );
 	}
 
 	public function test_callback_confirm_text_is_in_the_strings(): void {
 		$odoo = Registry::cards()['odoo-connection']['strings'];
 
-		$this->assertSame( 'This replaces the current callback key. Changes you have not saved are not used.', $odoo['callbackConfirmBody'] );
+		$this->assertSame( 'This creates a new callback key and writes it and the OdooWoo addresses into Odoo. The old key stops working. Changes you have not saved are not used.', $odoo['callbackConfirmBody'] );
 		$this->assertSame( 'Save your changes first.', $odoo['saveFirst'] );
 		$this->assertSame( 'Save your changes first.', Registry::cards()['woo-connection']['strings']['saveFirst'] );
 		$this->assertSame( 'We could not read your settings, so nothing was saved. Reload the page and try again.', Renderer::core_strings()['notLoaded'] );
@@ -183,7 +183,7 @@ final class CardConnectionTest extends RestTestCase {
 	public function test_prefix_note_and_unsaved_notes_are_in_the_templates(): void {
 		$settings = $this->render_as_owner( 'woo-settings' );
 		$this->assertMatchesRegularExpression( '#<p[^>]*class="[^"]*odoowoo-prefix-note[^"]*"[^>]*role="status"[^>]*hidden#', $settings );
-		$this->assertSame( 'Other licenses could not be checked. A prefix that is already taken will be refused when you save.', Registry::cards()['woo-settings']['strings']['prefixesPartial'] );
+		$this->assertSame( 'Other licenses could not be checked. Make sure no other dashboard of yours uses the same prefix.', Registry::cards()['woo-settings']['strings']['prefixesPartial'] );
 
 		Renderer::reset();
 		$this->assertMatchesRegularExpression( '#<p[^>]*class="[^"]*odoowoo-unsaved-note[^"]*"[^>]*role="status"[^>]*hidden#', $this->render_as_owner( 'woo-connection' ) );

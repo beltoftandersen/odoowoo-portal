@@ -155,6 +155,10 @@
 			} );
 		}
 
+		function help( text ) {
+			return h( 'p', { class: 'v2-muted' }, [ text ] );
+		}
+
 		function section( title, nodes ) {
 			return ui.group( title, nodes );
 		}
@@ -163,24 +167,30 @@
 		var brandBtn = btn( 'brands', w.btnBrands );
 		brandBtn.hidden = ! brands;
 
-		root.appendChild( section( w.secBrands, [ brandNote, OW.actions( [ brandBtn ] ) ] ) );
-		root.appendChild( section( w.secCategories, [ OW.actions( [ btn( 'categories', w.btnCategories ) ] ) ] ) );
+		root.appendChild( section( w.secBrands, [ brandNote, OW.actions( [ brandBtn ] ), help( w.helpBrands ) ] ) );
+		root.appendChild(
+			section( w.secCategories, [ OW.actions( [ btn( 'categories', w.btnCategories ) ] ), help( w.helpCategories ) ] )
+		);
 		root.appendChild(
 			section( w.secProducts, [
 				products.node,
-				OW.actions( [
-					btn( 'products', w.btnProducts ),
-					btn( 'stock', w.btnStock ),
-					btn( 'prices', w.btnPrices ),
-					btn( 'barcodes', w.btnBarcodes )
-				] )
+				OW.actions( [ btn( 'products', w.btnProducts ) ] ),
+				help( w.helpBtnProducts ),
+				OW.actions( [ btn( 'stock', w.btnStock ) ] ),
+				help( w.helpBtnStock ),
+				OW.actions( [ btn( 'prices', w.btnPrices ) ] ),
+				help( w.helpBtnPrices ),
+				OW.actions( [ btn( 'barcodes', w.btnBarcodes ) ] ),
+				help( w.helpBtnBarcodes )
 			] )
 		);
 		root.appendChild(
 			section( w.secOrders, [
 				orders.node,
 				h( 'div', { class: 'v2-cols' }, [ from.node, to.node ] ),
-				OW.actions( [ btn( 'orders', w.btnOrders ) ] )
+				help( w.helpDates ),
+				OW.actions( [ btn( 'orders', w.btnOrders ) ] ),
+				help( w.helpBtnOrders )
 			] )
 		);
 		root.appendChild( page.node );
@@ -333,6 +343,11 @@
 		if ( env.perms.canRead ) {
 			read( false );
 		}
-		return h( 'div', {}, [ h( 'div', { class: 'v2-toolbar' }, [ refresh ] ), page.node, list ] );
+		return h( 'div', {}, [
+			h( 'p', { class: 'v2-muted' }, [ t.logsIntro ] ),
+			h( 'div', { class: 'v2-toolbar' }, [ refresh ] ),
+			page.node,
+			list
+		] );
 	};
 } )();
