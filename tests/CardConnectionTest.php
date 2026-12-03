@@ -160,7 +160,7 @@ final class CardConnectionTest extends RestTestCase {
 		$this->assertMatchesRegularExpression( '#<p[^>]*class="[^"]*odoowoo-callback-box[^"]*"[^>]*role="status"#', $html );
 		$this->assertMatchesRegularExpression( '#<button[^>]*data-action="callbacks"[^>]*>\s*Set up Odoo callbacks\s*<#', $html );
 		$this->assertStringNotContainsString( 'Copy', $html, 'The key is never shown or copied.' );
-		$this->assertSame( 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.', Registry::cards()['odoo-connection']['strings']['callbackSet'] );
+		$this->assertSame( 'Callback key is set', Registry::cards()['odoo-connection']['strings']['callbackSet'] );
 		$this->assertSame( 'No callback key yet', Registry::cards()['odoo-connection']['strings']['callbackNone'] );
 	}
 

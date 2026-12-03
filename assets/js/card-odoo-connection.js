@@ -16,7 +16,7 @@
 		dbRequired: 'Enter the database.',
 		userRequired: 'Enter the user.',
 		passwordRequired: 'Enter the password or API token.',
-		callbackSet: 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.',
+		callbackSet: 'Callback key is set',
 		callbackNone: 'No callback key yet',
 		verifying: 'Verifying…',
 		setup: 'Set up Odoo callbacks',

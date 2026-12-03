@@ -251,7 +251,7 @@ final class Registry {
 			'setup'                => __( 'Set up Odoo callbacks', 'odoowoo-portal' ),
 			'settingUp'            => __( 'Setting up…', 'odoowoo-portal' ),
 			'callbackHelp'         => __( 'Writes the addresses OdooWoo listens on, and a new key, into Odoo\'s system parameters. The OdooWoo Helper module uses them to report stock changes, finished deliveries and price changes. Uses the saved connection, so save first.', 'odoowoo-portal' ),
-			'callbackSet'          => __( 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.', 'odoowoo-portal' ),
+			'callbackSet'          => __( 'Callback key is set', 'odoowoo-portal' ),
 			'callbackNone'         => __( 'No callback key yet', 'odoowoo-portal' ),
 			'callbackConfirmTitle' => __( 'Set up Odoo callbacks', 'odoowoo-portal' ),
 			'callbackConfirmBody'  => __( 'This creates a new callback key and writes it and the OdooWoo addresses into Odoo. The old key stops working. Changes you have not saved are not used.', 'odoowoo-portal' ),

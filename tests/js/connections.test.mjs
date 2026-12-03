@@ -74,7 +74,7 @@ test( 'test_odoowoo_mistake_prefixes_in_use_marked', () => {
 
 test( 'test_odoowoo_mistake_callback_key_box_renders_when_key_exists', () => {
 	const set = odooConn.callbackBox( data( 'odoo_settings_saved' ).has_middleware_api_key );
-	assert.equal( set.text, 'Callback key created. Run Set up Odoo callbacks again if Odoo did not confirm.' );
+	assert.equal( set.text, 'Callback key is set' );
 	assert.equal( set.buttonLabel, 'Set up Odoo callbacks' );
 	assert.equal( set.isSet, true );
 
