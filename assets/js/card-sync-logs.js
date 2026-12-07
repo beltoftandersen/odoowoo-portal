@@ -62,8 +62,11 @@
 			return str( iso );
 		}
 
+		// In the language of the page, not of the browser, like the dashboard list.
+		var lang = typeof document !== 'undefined' && document.documentElement ? document.documentElement.getAttribute( 'lang' ) : '';
+
 		try {
-			return d.toLocaleString( undefined, { dateStyle: 'medium', timeStyle: 'short' } );
+			return d.toLocaleString( lang || undefined, { dateStyle: 'medium', timeStyle: 'short' } );
 		} catch ( e ) {
 			return str( iso );
 		}
