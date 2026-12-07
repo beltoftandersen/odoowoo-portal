@@ -74,6 +74,7 @@
                 "into": "stored-odoo-taxes"
             }
         ],
-        "unique": []
+        "unique": [],
+        "intro": "Links each WooCommerce tax class to an Odoo customer tax and supplier tax, used when products are synced to Odoo. Orders use the customer tax on shipping and fee lines only; product lines keep the tax of the Odoo product. Price sync uses the customer tax rate, and treats a class with no row as 0%."
     }
 }

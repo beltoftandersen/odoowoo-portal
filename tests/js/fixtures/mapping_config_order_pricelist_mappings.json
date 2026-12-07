@@ -48,6 +48,7 @@
                 "meta_key",
                 "meta_value"
             ]
-        ]
+        ],
+        "intro": "Sets the Odoo pricelist of a new order when the WooCommerce order has the given meta key with the given value. Capital letters and spaces around the value are ignored, and the oldest matching row wins. An order that matches no row uses the pricelist from the Odoo settings, or else the one Odoo takes from the customer."
     }
 }

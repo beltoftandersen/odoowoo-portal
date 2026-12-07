@@ -8,7 +8,7 @@
 namespace OdooWooPortal\Tests;
 
 use BeltoftLicenses\Account\View;
-use BeltoftServices\Account\Apps;
+use BeltoftServices\Http\AccountApps as Apps;
 use BeltoftServices\Account\ServiceArea;
 use BeltoftServices\Resource;
 use OdooWooPortal\Account\Area;

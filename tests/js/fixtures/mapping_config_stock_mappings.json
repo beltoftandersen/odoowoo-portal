@@ -37,7 +37,8 @@
                 ],
                 "default": "available",
                 "required": true,
-                "missing": "choose a value."
+                "missing": "choose a value.",
+                "hint": "On hand is the stock in the location, Forecast is on hand plus incoming minus outgoing, and Available is on hand minus outgoing."
             },
             {
                 "key": "target_field",
@@ -86,6 +87,7 @@
                 "target_field",
                 "target_meta_key"
             ]
-        ]
+        ],
+        "intro": "Sets which Odoo location's stock goes into which WooCommerce field when you run Sync stock. Products are matched by SKU and the WooCommerce value is overwritten. Without rows, the Quantity setting of the Odoo settings is written to the stock quantity."
     }
 }

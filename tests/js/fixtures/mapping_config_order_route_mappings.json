@@ -47,6 +47,7 @@
                 "meta_key",
                 "meta_value"
             ]
-        ]
+        ],
+        "intro": "Puts an Odoo route on the lines of a new order when the WooCommerce order has the given meta key with the given value. Capital letters and spaces around the value are ignored, and the oldest matching row wins. An order that matches no row gets no route, and Odoo handles it as usual."
     }
 }

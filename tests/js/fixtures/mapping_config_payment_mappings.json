@@ -34,7 +34,7 @@
             {
                 "key": "payment_ref_meta_keys",
                 "label": "Payment reference meta keys",
-                "hint": "Order meta keys, separated by commas. At most 500 characters.",
+                "hint": "Order meta keys, separated by commas. The first key with a value is the payment reference, and a + joins two values. Without a value, the WooCommerce transaction id is used.",
                 "type": "text",
                 "maxLength": 500,
                 "required": false
@@ -74,6 +74,7 @@
             [
                 "woocommerce_payment_method"
             ]
-        ]
+        ],
+        "intro": "Registers the payment of a synced order in Odoo, in the journal that matches the order's WooCommerce payment method. An order whose payment method has no row here is still created, but its payment is not registered. Needs Enable auto payments on invoices to be on."
     }
 }

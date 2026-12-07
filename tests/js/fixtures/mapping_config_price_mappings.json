@@ -97,7 +97,8 @@
                 ],
                 "default": "as_is",
                 "required": true,
-                "missing": "choose a value."
+                "missing": "choose a value.",
+                "hint": "Uses the customer tax rate of the product's tax class from your tax mappings. Add adds the rate to the Odoo price, Subtract takes it off."
             },
             {
                 "key": "require_explicit_rule",
@@ -122,6 +123,7 @@
                 "target_field",
                 "target_meta_key"
             ]
-        ]
+        ],
+        "intro": "Sets which Odoo price goes into which WooCommerce price field when you run Sync prices. Products are matched by SKU and the WooCommerce value is overwritten. Needs Let Odoo control prices in WooCommerce to be on."
     }
 }
