@@ -110,7 +110,7 @@ final class StoreView implements View {
 	 * @return array<int, array{label: string, route: string, order: int}>
 	 */
 	public function menu(): array {
-		return array( array( 'label' => __( 'OdooWoo', 'odoowoo-portal' ), 'route' => self::SEGMENT, 'order' => 40 ) );
+		return array( array( 'label' => __( 'OdooWoo', 'odoowoo-portal' ), 'route' => self::SEGMENT, 'order' => 120 ) );
 	}
 
 	/**

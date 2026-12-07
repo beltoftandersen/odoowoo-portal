@@ -441,7 +441,7 @@ final class V2StoreViewTest extends RestTestCase {
 		$words = apply_filters( 'beltoft_services_v2_strings', array() );
 		$this->assertSame( 'OdooWoo', $words['ow_title'] );
 		$this->assertNotSame( '', $words['ow_failed'] );
-		$this->assertSame( array( array( 'label' => 'OdooWoo', 'route' => 'odoowoo', 'order' => 40 ) ), ( new StoreView() )->menu() );
+		$this->assertSame( array( array( 'label' => 'OdooWoo', 'route' => 'odoowoo', 'order' => 120 ) ), ( new StoreView() )->menu() );
 	}
 
 	// -- The words and fields are the classic templates' ---------------------------------------------------
