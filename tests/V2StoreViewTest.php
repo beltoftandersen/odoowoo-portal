@@ -583,4 +583,10 @@ final class V2StoreViewTest extends RestTestCase {
 		$this->assertCount( 30, array_unique( $names ) );
 		$this->assertContains( 'odoo_order_pricelist_id', $names );
 	}
+
+	public function test_the_apps_list_is_told_where_an_odoowoo_app_has_its_page_and_other_apps_are_left_alone(): void {
+		$this->assertNotFalse( has_filter( 'beltoft_services_v2_app_route', array( \OdooWooPortal\V2\Hooks::class, 'app_route' ) ) );
+		$this->assertSame( 'kept', \OdooWooPortal\V2\Hooks::app_route( 'kept', null, array() ), 'No licence, no page of ours.' );
+		$this->assertSame( '', \OdooWooPortal\V2\Hooks::app_route( '', null, array( 'id' => 1, 'product_slug' => 'another-app' ) ), 'Another app keeps its own.' );
+	}
 }

@@ -56,6 +56,7 @@ final class Hooks {
 		add_filter( 'beltoft_services_v2_script_files', array( __CLASS__, 'scripts' ) );
 		add_filter( 'beltoft_services_v2_strings', array( __CLASS__, 'strings' ) );
 		add_filter( 'beltoft_services_v2_long_cached', array( __CLASS__, 'long_cached' ) );
+		add_filter( 'beltoft_services_v2_app_route', array( __CLASS__, 'app_route' ), 10, 3 );
 	}
 
 	/**
@@ -122,5 +123,17 @@ final class Hooks {
 		$routes[] = StoreView::SEGMENT;
 
 		return $routes;
+	}
+
+	/**
+	 * The Apps list of the dashboard asks where an app has its page: an OdooWoo app has it in the stores list of this plugin. The
+	 * decision is the classic one (Area::app_url gives an OdooWoo licence its own page and leaves every other app alone).
+	 *
+	 * @param mixed $route    Route so far ('' for none).
+	 * @param mixed $resource The app's resource.
+	 * @param mixed $license  Licence row.
+	 */
+	public static function app_route( $route, $resource = null, $license = array() ): string {
+		return '' !== (string) \OdooWooPortal\Account\Area::app_url( '', $resource, $license ) ? StoreView::SEGMENT : (string) $route;
 	}
 }
