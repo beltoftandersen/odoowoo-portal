@@ -119,6 +119,22 @@ final class V2StoreViewTest extends RestTestCase {
 
 	// -- Who may read -------------------------------------------------------------------------------------
 
+	public function test_the_classic_address_of_a_store_leads_to_its_route_and_other_apps_are_left_to_the_apps_area(): void {
+		$area = \BeltoftServices\Account\ServiceArea::find( 'apps' );
+
+		if ( ! $area ) {
+			$this->markTestSkipped( 'The Apps area is not loaded.' );
+		}
+
+		$user = (int) self::factory()->user->create();
+		wp_set_current_user( $user );
+
+		$this->assertSame( 'x', \OdooWooPortal\V2\Hooks::classic_route( 'x', $area->slug(), 'app/store', $user ), 'A route already given is kept.' );
+		$this->assertSame( '', \OdooWooPortal\V2\Hooks::classic_route( '', 'orders', 'app/store', $user ), 'Not the Apps endpoint.' );
+		$this->assertSame( '', \OdooWooPortal\V2\Hooks::classic_route( '', $area->slug(), 'app', $user ), 'No store in the address.' );
+		$this->assertSame( '', \OdooWooPortal\V2\Hooks::classic_route( '', $area->slug(), '99999/store', $user ), 'Not an OdooWoo app of this customer.' );
+	}
+
 	public function test_a_visitor_who_is_not_logged_in_gets_401_and_django_is_not_asked(): void {
 		$o = $this->owner();
 		wp_set_current_user( 0 );

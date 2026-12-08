@@ -57,6 +57,8 @@ final class Hooks {
 		add_filter( 'beltoft_services_v2_strings', array( __CLASS__, 'strings' ) );
 		add_filter( 'beltoft_services_v2_long_cached', array( __CLASS__, 'long_cached' ) );
 		add_filter( 'beltoft_services_v2_app_route', array( __CLASS__, 'app_route' ), 10, 3 );
+		// Before the Apps area's own answer (10): an OdooWoo app's classic address has the store in it.
+		add_filter( 'beltoft_services_v2_classic_route', array( __CLASS__, 'classic_route' ), 5, 4 );
 	}
 
 	/**
@@ -123,6 +125,42 @@ final class Hooks {
 		$routes[] = StoreView::SEGMENT;
 
 		return $routes;
+	}
+
+	/**
+	 * The dashboard's route for the classic address of an OdooWoo app's store (services 0.75.0 and newer, when the dashboard is on the
+	 * account address): `<apps endpoint>/<app slug>/<store>[/<tab>]` is `odoowoo/<licence>-<store>[/<tab>]`. Any other app, and the app's own
+	 * page without a store, is left to the Apps area's answer.
+	 *
+	 * @param mixed $route Route so far.
+	 * @param mixed $key   Endpoint key.
+	 * @param mixed $value Value after the endpoint.
+	 * @param mixed $user  Customer.
+	 */
+	public static function classic_route( $route, $key = '', $value = '', $user = 0 ): string {
+		$area = class_exists( '\\BeltoftServices\\Account\\ServiceArea' ) ? \BeltoftServices\Account\ServiceArea::find( 'apps' ) : null;
+
+		if ( '' !== (string) $route || ! $area || $area->slug() !== (string) $key || (int) $user <= 0 ) {
+			return (string) $route;
+		}
+
+		$parts = array_values( array_filter( explode( '/', trim( sanitize_text_field( (string) $value ), '/' ) ), 'strlen' ) );
+
+		if ( count( $parts ) < 2 || 1 !== preg_match( '/^[a-z0-9][a-z0-9-]{0,79}$/D', strtolower( $parts[1] ) ) ) {
+			return (string) $route;
+		}
+
+		$first = strtolower( $parts[0] );
+		$id    = ctype_digit( $first ) ? (int) $first : \BeltoftServices\Account\Slugs::resolve( $first, $area->key_name() );
+
+		// The app must be an OdooWoo one that lives in the account for this customer (the classic decision).
+		if ( $id <= 0 || '' === \OdooWooPortal\Account\Area::service_url( $id ) ) {
+			return (string) $route;
+		}
+
+		$tab = isset( $parts[2] ) ? Words::valid_tab( strtolower( $parts[2] ) ) : '';
+
+		return StoreView::SEGMENT . '/' . $id . '-' . strtolower( $parts[1] ) . ( '' !== $tab && 'connections' !== $tab ? '/' . $tab : '' );
 	}
 
 	/**
