@@ -187,7 +187,7 @@
 		root.appendChild(
 			section( w.secOrders, [
 				orders.node,
-				h( 'div', { class: 'v2-cols' }, [ from.node, to.node ] ),
+				h( 'div', { style: 'display: flex; flex-wrap: wrap; gap: var(--v2-space-4)' }, [ from.node, to.node ] ),
 				help( w.helpDates ),
 				OW.actions( [ btn( 'orders', w.btnOrders ) ] ),
 				help( w.helpBtnOrders )

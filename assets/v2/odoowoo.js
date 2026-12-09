@@ -221,7 +221,7 @@
 			buttons.push(
 				ui.button( {
 					label: say( d, 'open' ),
-					tone: 'secondary',
+					tone: 'primary',
 					small: true,
 					href: env.ctx.routeUrl( logic.routeOf( row.store, 'connections' ) )
 				} )
@@ -321,10 +321,18 @@
 				parts.push(
 					ui.table( {
 						label: group.plan,
+						cls: 'v2-table--servers',
 						columns: [
-							{ key: 'name', label: say( d, 'nameLabel' ) },
-							{ key: 'state', label: '', width: 'narrow', sr: say( d, 'active' ) + ' / ' + say( d, 'paused' ) },
-							{ key: 'created', label: '', width: 'narrow', sr: say( d, 'created' ).replace( /\s*%s\s*/, '' ) },
+							{
+								label: say( d, 'nameLabel' ),
+								width: 'wide',
+								node: function ( row ) {
+									return h( 'span', { class: 'v2-cell-name' }, [
+										h( 'span', { class: 'v2-cell-line' }, [ row.name, row.state ] ),
+										row.created ? h( 'span', {}, [ row.created ] ) : null
+									] );
+								}
+							},
 							{ key: 'actions', label: '', align: 'end', sr: '' }
 						],
 						rows: group.dashboards.map( function ( row ) {
@@ -440,7 +448,7 @@
 	}
 
 	function pane( env ) {
-		var box = h( 'div', { class: 'v2-pane', id: 'v2-pane', role: 'tabpanel', 'aria-labelledby': 'v2-tab-' + env.tab, tabindex: '-1' } );
+		var box = h( 'div', { class: 'v2-pane v2-pane--boxed', id: 'v2-pane', role: 'tabpanel', 'aria-labelledby': 'v2-tab-' + env.tab, tabindex: '-1' } );
 		env.d.cards.forEach( function ( card ) {
 			var make = card.config ? OW.panes.mapping : OW.panes[ card.name ];
 			var node = make ? make( card, env ) : null;
