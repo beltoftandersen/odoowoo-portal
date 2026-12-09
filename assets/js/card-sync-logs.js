@@ -65,8 +65,12 @@
 		// In the language of the page, not of the browser, like the dashboard list.
 		var lang = typeof document !== 'undefined' && document.documentElement ? document.documentElement.getAttribute( 'lang' ) : '';
 
+		// The date as the site writes it: "8. december 2026" in Danish, "08/12/2026" otherwise, then the time.
+		var danish = 'string' === typeof lang && 0 === lang.toLowerCase().indexOf( 'da' );
+		var options = { day: danish ? 'numeric' : '2-digit', month: danish ? 'long' : '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+
 		try {
-			return d.toLocaleString( lang || undefined, { dateStyle: 'medium', timeStyle: 'short' } );
+			return d.toLocaleString( danish ? 'da-DK' : 'en-GB', options );
 		} catch ( e ) {
 			return str( iso );
 		}

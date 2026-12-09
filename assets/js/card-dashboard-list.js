@@ -169,11 +169,14 @@
 		}
 
 		var format;
+		// The dates of the dashboard are written as the site writes them: "8. december 2026" in Danish, "08/12/2026" otherwise.
+		var danish = 'string' === typeof lang && 0 === lang.toLowerCase().indexOf( 'da' );
+		var options = danish ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric' };
 
 		try {
-			format = new Intl.DateTimeFormat( lang || undefined, { dateStyle: 'medium' } );
+			format = new Intl.DateTimeFormat( danish ? 'da-DK' : 'en-GB', options );
 		} catch ( e ) {
-			format = new Intl.DateTimeFormat( undefined, { dateStyle: 'medium' } );
+			format = new Intl.DateTimeFormat( undefined, options );
 		}
 
 		return format.format( date );

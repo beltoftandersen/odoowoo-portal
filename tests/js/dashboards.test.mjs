@@ -259,9 +259,10 @@ test( 'test_the_plan_label_from_my_account_is_used_with_a_dot_before_the_count',
 } );
 
 test( 'test_format_created_uses_the_page_language', () => {
-	assert.equal( list.formatCreated( '2026-10-21T12:00:00Z', 'en' ), 'Oct 21, 2026' );
+	assert.equal( list.formatCreated( '2026-10-21T12:00:00Z', 'en' ), '21/10/2026', 'English as the site writes dates.' );
 	const da = list.formatCreated( '2026-10-21T12:00:00Z', 'da' );
 	assert.ok( da.includes( '2026' ) && da.includes( '21' ), 'Any ICU: the date is there.' );
+	assert.ok( ! /okt\.\s/.test( da ), 'Danish writes the month in full.' );
 	assert.equal( list.formatCreated( 'garbage', 'en' ), '' );
 	assert.equal( list.formatCreated( undefined, 'en' ), '' );
 	assert.ok( list.formatCreated( '2026-10-21T12:00:00Z', 'not a language!!' ).includes( '2026' ), 'A bad language tag falls back to the default.' );
